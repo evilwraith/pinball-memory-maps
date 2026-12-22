@@ -152,7 +152,7 @@ the three record arrays above, record for record:
 |---|---|---|
 | `0xEDFEA13D` | 8 bytes | adjustment records |
 | `0x242B9532` | 16 bytes | audit records |
-| `0xEE0420DD` | 40 bytes | high-score records |
+| `0xEE0420DD` | 32 or 40 bytes | high-score records |
 
 Element *k* is record ID *k* (element 0 is not a record), so the file runs upwards
 where memory runs downwards. A map's three validation entries already describe the
@@ -178,6 +178,6 @@ through these maps (pull request #212, 2026-12-16): KISS LE 1.41 (158, 200 and 9
 hold), Can Crusher 1.01 and Whoa Nellie 1.55 (117, 99 and 5 each) and Primus 1.03 (119,
 99 and 5), and all 497 audit totals in the files equal the ones in the games' live
 memory. The last three keep 32-byte high-score records, so both record sizes are
-covered; the id of the 32-byte chunk was not reported. Not checked: adjustment and
+covered, and the three chunk ids are the same on all four. Not checked: adjustment and
 high-score values of those four against the service menu, and what the other sections'
 chunks hold.
