@@ -17,6 +17,31 @@
     "roms": [
       "wnbjm_155"
     ],
+    "spike1": {
+      "arrays": [
+        {
+          "section": "LKRAM",
+          "chunk_id": "0xEDFEA13D",
+          "start": "0x002DB7A8",
+          "count": 117,
+          "step": 8
+        },
+        {
+          "section": "LKRAM",
+          "chunk_id": "0x242B9532",
+          "start": "0x002DBB58",
+          "count": 99,
+          "step": 16
+        },
+        {
+          "section": "LKRAM",
+          "chunk_id": "0xEE0420DD",
+          "start": "0x002DC1B4",
+          "count": 5,
+          "step": 32
+        }
+      ]
+    },
     "validation": {
       "checksum": [
         {

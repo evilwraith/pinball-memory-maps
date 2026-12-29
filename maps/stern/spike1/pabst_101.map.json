@@ -17,6 +17,31 @@
     "roms": [
       "pabst_101"
     ],
+    "spike1": {
+      "arrays": [
+        {
+          "section": "LKRAM",
+          "chunk_id": "0xEDFEA13D",
+          "start": "0x002DBCD8",
+          "count": 117,
+          "step": 8
+        },
+        {
+          "section": "LKRAM",
+          "chunk_id": "0x242B9532",
+          "start": "0x002DC088",
+          "count": 99,
+          "step": 16
+        },
+        {
+          "section": "LKRAM",
+          "chunk_id": "0xEE0420DD",
+          "start": "0x002DC6E4",
+          "count": 5,
+          "step": 32
+        }
+      ]
+    },
     "validation": {
       "checksum": [
         {

@@ -228,6 +228,29 @@ for later entries.
   descriptors (see below) is either an array of values or a key to this
   object.
 
+- **spike1**: Stern SPIKE 1 only.  A PinMAME `.nv` file for these games is a
+  container of the game's own save files, not an image of the memory a map
+  describes.  This object tells a consumer how to lay the saved records out
+  as that memory, so the map's addresses work on a `.nv` file as well.  See
+  `maps/stern/spike1/README.md` for the container's format.
+
+  - **arrays** _(required)_: An array of objects, one for each record array:
+
+    - **section** _(required)_: The save file's section (e.g., `LKRAM`).
+
+    - **chunk_id** _(required)_: Hex string ID of the chunk in that section.
+
+    - **start** _(required)_: Address of the array's lowest record in memory.
+
+    - **count** _(required)_: Number of records in memory.  The chunk has
+      `count + 1` elements; element 0 is not a record.
+
+    - **step** _(required)_: Size of a record in bytes.
+
+    The records run downwards in memory: element `k` (1 to `count`) belongs at
+    `start + (count - k) * step`.  Fields outside the arrays (`game_state`)
+    are not in the file.
+
 - **validation**: ROMs have routines to identify memory corruption and
   will either clear or reset "corrupted" memory to a default value.  The
   `validation` section of the map details those methods so map consumers
@@ -707,3 +730,4 @@ has a checksum that appears in a non-adjacent address.)
   convert those sections to `_metadata.validation.checksum` entries.
 - Add `repeat` property as an option to any descriptor in an array context.
 - Add `prefix` property to descriptors (similar to `suffix`).
+- Add `_metadata.spike1` to locate a map's records in a SPIKE 1 `.nv` file.
