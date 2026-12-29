@@ -18,7 +18,7 @@ differ in every field), so each revision has its own map.
 Each map's `_notes` say what it was checked against. Ghostbusters LE and Game of Thrones
 LE were read on a running game; KISS LE, Whoa Nellie, Primus 1.03 and Can Crusher 1.01
 were checked by buffdriver against saved files and live memory of played games (pull
-request #212); the other four were booted in PinMAME's driver but not played.
+request #212); the other seven were booted in PinMAME's driver but not played.
 
 Transformers The Pin (1.0.18) is built on an older framework and has none of the
 tables below; these rules do not apply to it.
@@ -200,8 +200,8 @@ covered, and the three chunk ids are the same on all four. Not checked: adjustme
 high-score values of those four against the service menu, and what the other sections'
 chunks hold.
 
-Primus 1.04 and Can Crusher 1.02 were booted from Stern's packages in PinMAME's SPIKE 1
-driver (attract only). The memory laid out from their `.nv` through `_metadata.spike1`
-is the running game's three arrays byte for byte (3,000 and 2,984 bytes), with the same
-three chunk ids. For the two Wrestlemania programs, run the same way, the three arrays
+Primus 1.04, Can Crusher 1.02 and the Pro models of Ghostbusters 1.17, Game of Thrones
+1.37 and KISS 1.41 were booted from Stern's packages in PinMAME's SPIKE 1 driver (attract
+only). The memory laid out from their `.nv` through `_metadata.spike1` is the running
+game's three arrays byte for byte (2,984 to 5,000 bytes), with the same three chunk ids. For the two Wrestlemania programs, run the same way, the three arrays
 are in the flat file at the offsets above, byte for byte.

@@ -451,6 +451,7 @@
 * [Galaxy][aacb5] _galaxy_
 * [Game Show (LA-3)][0d9a1] _gs_la3_
 * [Game Show (LU-4 Europe)][0d9a1] _gs_lu4_
+* [Game of Thrones (1.37.0)][64507] _got_137_
 * [Game of Thrones Limited Edition (1.37.0)][69e6a] _got_137h_
 * [Games, The][aa641] _thegames_
 * [Games, The (rev. 1)][aa641] _thegamsb_
@@ -476,6 +477,7 @@
 * [Getaway: High Speed II, The (P-B Prototype)][7ab94] _gw_pb_
 * [Getaway: High Speed II, The (P-C Prototype)][7ab94] _gw_pc_
 * [Getaway: High Speed II, The (P-D LED Ghost Fix)][7ab94] _gw_pd_
+* [Ghostbusters (1.17.0)][9e710] _gbust_117_
 * [Ghostbusters Limited Edition (1.17.0)][a540f] _gbust_117h_
 * [Gilligan's Island (D-3 LED Ghost Fix)][ed1ba] _gi_d3_
 * [Gilligan's Island (D-4 LED Ghost Fix)][2cac3] _gi_d4_
@@ -690,6 +692,7 @@
 * [Jurassic Park (5.01)][5fa99] _jupk_501_
 * [Jurassic Park (5.13)][ef564] _jupk_513_
 * [Jurassic Park (6.00 unofficial MOD)][ef564] _jupk_600_
+* [KISS (1.41.0)][00d27] _kiss15_141_
 * [KISS Limited Edition (1.41.0)][6b8ea] _kiss15_141h_
 * [Kingpin (Beta 1.05)][1318a] _kpb105_
 * [Kingpin (V1.06)][1318a] _kpv106_
@@ -1631,6 +1634,7 @@
 * [Zarza][797e4] _zarza_
 * [Zarza (alternate set)][797e4] _zarza1_
 
+[00d27]: maps/stern/spike1/kiss15_141.map.json
 [00ded]: maps/williams/wpc/nf_23.map.json
 [015f1]: maps/capcom/bsv102r.map.json
 [01de8]: maps/stern/whitestar/austin.map.json
@@ -1797,6 +1801,7 @@
 [61982]: maps/dataeast/version3b/baywatch.map.json
 [62631]: maps/williams/wpc/dm_h6.map.json
 [64073]: maps/gottlieb/system3/hoops.map.json
+[64507]: maps/stern/spike1/got_137.map.json
 [65237]: maps/bally/as-2518-35/embryon-freeplay.map.json
 [65ba0]: maps/stern/spike1/wwe_135h.map.json
 [65d3f]: maps/sega/whitestar/jplstw22.map.json
@@ -1911,6 +1916,7 @@
 [9cad6]: maps/stern/whitestar/monop233.map.json
 [9cd54]: maps/sega/whitestar/gldneye.map.json
 [9d0a8]: maps/stern/whitestar/monop251.map.json
+[9e710]: maps/stern/spike1/gbust_117.map.json
 [a022a]: maps/stern/m100/freeplay.map.json
 [a07f6]: maps/gottlieb/system3/teedoff.map.json
 [a1312]: maps/stern/whitestar/hirolcas.map.json
