@@ -11,6 +11,12 @@
   "endian": "big",
   "memory_layout": [
     {
+      "label": "RAM",
+      "address": "0x00000000",
+      "size": "0x80000",
+      "type": "ram"
+    },
+    {
       "label": "NVRAM",
       "address": "0x30000000",
       "size": "0x10000",
