@@ -55,6 +55,7 @@
 * [Amazon Hunt III (French Free Play)][be4fd] _amazn3fp_
 * [Amazon Hunt III (French)][be4fd] _amazonh3_
 * [Amazon Hunt III (rev. 1 French Free Play)][be4fd] _amaz3afp_
+* [America's Most Haunted (V22)][61083] _amh_022_
 * [America's Most Haunted (V23)][47bbd] _amh_023_
 * [Apollo 13 (1.00)][e0e96] _apollo1_
 * [Apollo 13 (2.03)][9b595] _apollo2_
@@ -1804,6 +1805,7 @@
 [5fa99]: maps/dataeast/version3/jupk_501.map.json
 [60532]: maps/williams/wpc/hd_l3.map.json
 [60949]: maps/williams/wpc/rs_l6c.map.json
+[61083]: maps/spooky/amh_022.map.json
 [61982]: maps/dataeast/version3b/baywatch.map.json
 [62631]: maps/williams/wpc/dm_h6.map.json
 [64073]: maps/gottlieb/system3/hoops.map.json
