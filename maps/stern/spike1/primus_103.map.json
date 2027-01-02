@@ -17,6 +17,31 @@
     "roms": [
       "primus_103"
     ],
+    "spike1": {
+      "arrays": [
+        {
+          "section": "LKRAM",
+          "chunk_id": "0xEDFEA13D",
+          "start": "0x002DC350",
+          "count": 119,
+          "step": 8
+        },
+        {
+          "section": "LKRAM",
+          "chunk_id": "0x242B9532",
+          "start": "0x002DC710",
+          "count": 99,
+          "step": 16
+        },
+        {
+          "section": "LKRAM",
+          "chunk_id": "0xEE0420DD",
+          "start": "0x002DCD6C",
+          "count": 5,
+          "step": 32
+        }
+      ]
+    },
     "validation": {
       "checksum": [
         {

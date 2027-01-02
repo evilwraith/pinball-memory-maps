@@ -192,6 +192,58 @@
           "description": "Characters to use for the ch encoding instead of a straight ASCII table.",
           "type": "string"
         },
+        "spike1": {
+          "description": "Stern SPIKE 1: where the game's saved settings file holds the memory this map describes.",
+          "type": "object",
+          "properties": {
+            "_notes": {
+              "$ref": "#/$defs/notes"
+            },
+            "arrays": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "section": {
+                    "description": "Name of the save file's section (e.g., LKRAM).",
+                    "type": "string"
+                  },
+                  "chunk_id": {
+                    "description": "Id of the NMEM chunk in that section.",
+                    "$ref": "#/$defs/hexString"
+                  },
+                  "start": {
+                    "description": "Address of the array's lowest record in memory.",
+                    "$ref": "#/$defs/hexString"
+                  },
+                  "count": {
+                    "description": "Number of records in memory (the chunk has one more element, element 0, which is not a record).",
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "step": {
+                    "description": "Size of a record, in memory and in the chunk.",
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "section",
+                  "chunk_id",
+                  "start",
+                  "count",
+                  "step"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "arrays"
+          ],
+          "additionalProperties": false
+        },
         "validation": {
           "description": "Lists of memory regions validated in some way (checksum or mirroring) by the ROM.",
           "type": "object",

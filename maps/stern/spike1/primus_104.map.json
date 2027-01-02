@@ -3,7 +3,9 @@
     "Every field is read from the game program's own tables through its symbols; see",
     "README.md in this directory. Addresses are the running program's memory, not",
     "offsets into the .nv file.",
-    "From the program only: not yet checked against a running game."
+    "From the program. Booted in PinMAME's SPIKE 1 driver (2026-12-29, attract only, never played):",
+    "all 147 adjustment, 104 audit and 5 high-score records hold their checks and every adjustment is",
+    "inside its limits. Game state and scores in play were not checked."
   ],
   "_fileformat": 0.9,
   "_metadata": {
@@ -13,6 +15,31 @@
     "roms": [
       "primus_104"
     ],
+    "spike1": {
+      "arrays": [
+        {
+          "section": "LKRAM",
+          "chunk_id": "0xEDFEA13D",
+          "start": "0x00214DC8",
+          "count": 147,
+          "step": 8
+        },
+        {
+          "section": "LKRAM",
+          "chunk_id": "0x242B9532",
+          "start": "0x00215268",
+          "count": 104,
+          "step": 16
+        },
+        {
+          "section": "LKRAM",
+          "chunk_id": "0xEE0420DD",
+          "start": "0x00215914",
+          "count": 5,
+          "step": 32
+        }
+      ]
+    },
     "validation": {
       "checksum": [
         {

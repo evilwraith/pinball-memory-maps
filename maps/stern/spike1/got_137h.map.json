@@ -15,6 +15,31 @@
     "roms": [
       "got_137h"
     ],
+    "spike1": {
+      "arrays": [
+        {
+          "section": "LKRAM",
+          "chunk_id": "0xEDFEA13D",
+          "start": "0x00477680",
+          "count": 158,
+          "step": 8
+        },
+        {
+          "section": "LKRAM",
+          "chunk_id": "0x242B9532",
+          "start": "0x00477B78",
+          "count": 206,
+          "step": 16
+        },
+        {
+          "section": "LKRAM",
+          "chunk_id": "0xEE0420DD",
+          "start": "0x00478888",
+          "count": 17,
+          "step": 40
+        }
+      ]
+    },
     "validation": {
       "checksum": [
         {

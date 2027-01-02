@@ -1,0 +1,690 @@
+{
+  "_notes": [
+    "America's Most Haunted (V23)",
+    "Settings, audits and scores are in the display processor's EEPROM: long n is at 0x2002E + 4*n.",
+    "Layout from the author's published source (github.com/benheck/AMH).",
+    "Checked on the running ROM in PinMAME (2027-01-02): every setting below was given a value of its",
+    "own in the .nv file and read back in the service menu; high scores and audits the same way; game",
+    "state in a played game. Confirmed on a cabinet (2027-01-02): live and final scores and the high",
+    "scores matched the display."
+  ],
+  "_fileformat": 0.9,
+  "_metadata": {
+    "version": 1,
+    "license": "Open Data Commons Open Database License (ODbL) v1.0",
+    "platform": "spooky-pinheck",
+    "roms": [
+      "amh_023"
+    ],
+    "values": {
+      "no_yes": [
+        "NO",
+        "YES"
+      ],
+      "extra_ball5": [
+        "NO",
+        "YES",
+        "AWARD 100K",
+        "AWARD 500K",
+        "AWARD 1MIL"
+      ]
+    }
+  },
+  "game_state": {
+    "_notes": [
+      "The match sequence at the end of a game overwrites scores with their last two digits; the game",
+      "keeps no other copy in RAM."
+    ],
+    "scores": [
+      {
+        "label": "Player 1",
+        "start": "0xA00023B4",
+        "encoding": "int",
+        "length": 4
+      },
+      {
+        "label": "Player 2",
+        "start": "0xA00023B8",
+        "encoding": "int",
+        "length": 4
+      },
+      {
+        "label": "Player 3",
+        "start": "0xA00023BC",
+        "encoding": "int",
+        "length": 4
+      },
+      {
+        "label": "Player 4",
+        "start": "0xA00023C0",
+        "encoding": "int",
+        "length": 4
+      }
+    ],
+    "current_player": {
+      "label": "Player",
+      "start": "0xA00005B1",
+      "encoding": "int"
+    },
+    "player_count": {
+      "label": "Player Count",
+      "start": "0xA00005A5",
+      "encoding": "int"
+    },
+    "current_ball": {
+      "label": "Ball",
+      "start": "0xA0000590",
+      "encoding": "int"
+    },
+    "ball_count": {
+      "label": "Balls Per Game",
+      "start": "0x20033",
+      "encoding": "int",
+      "offset": -1
+    },
+    "credits": {
+      "label": "Credits",
+      "start": "0xA0000232",
+      "encoding": "int"
+    },
+    "tilt_warnings": {
+      "label": "Tilt Warnings",
+      "start": "0xA000022A",
+      "encoding": "int"
+    },
+    "tilted": {
+      "label": "Tilted",
+      "start": "0xA0000229",
+      "encoding": "bool"
+    },
+    "game_over": {
+      "label": "Game Over",
+      "start": "0xA0000590",
+      "encoding": "bool",
+      "invert": true
+    },
+    "free_play": {
+      "label": "Free Play",
+      "start": "0x20035",
+      "encoding": "bool"
+    },
+    "replay": {
+      "label": "Replay Score",
+      "start": "0x20042",
+      "encoding": "int",
+      "length": 4
+    }
+  },
+  "high_scores": [
+    {
+      "label": "First Place",
+      "short_label": "1",
+      "initials": {
+        "encoding": "ch",
+        "offsets": [
+          "0x28001",
+          "0x28000",
+          "0x27FFF"
+        ]
+      },
+      "score": {
+        "start": "0x27FFA",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    {
+      "label": "Second Place",
+      "short_label": "2",
+      "initials": {
+        "encoding": "ch",
+        "offsets": [
+          "0x28009",
+          "0x28008",
+          "0x28007"
+        ]
+      },
+      "score": {
+        "start": "0x28002",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    {
+      "label": "Third Place",
+      "short_label": "3",
+      "initials": {
+        "encoding": "ch",
+        "offsets": [
+          "0x28011",
+          "0x28010",
+          "0x2800F"
+        ]
+      },
+      "score": {
+        "start": "0x2800A",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    {
+      "label": "Fourth Place",
+      "short_label": "4",
+      "initials": {
+        "encoding": "ch",
+        "offsets": [
+          "0x28019",
+          "0x28018",
+          "0x28017"
+        ]
+      },
+      "score": {
+        "start": "0x28012",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    {
+      "label": "Fifth Place",
+      "short_label": "5",
+      "initials": {
+        "encoding": "ch",
+        "offsets": [
+          "0x28021",
+          "0x28020",
+          "0x2801F"
+        ]
+      },
+      "score": {
+        "start": "0x2801A",
+        "encoding": "int",
+        "length": 4
+      }
+    }
+  ],
+  "adjustments": {
+    "Main Settings": {
+      "01": {
+        "label": "Free Play",
+        "start": "0x20035",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "02": {
+        "label": "Pulses/Coin",
+        "start": "0x2008D",
+        "encoding": "int",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      },
+      "03": {
+        "label": "Pulses/Credit",
+        "start": "0x2008C",
+        "encoding": "int",
+        "min": 1,
+        "max": 20,
+        "default": 8
+      },
+      "04": {
+        "label": "Balls/Game",
+        "start": "0x20033",
+        "encoding": "int",
+        "min": 2,
+        "max": 6,
+        "default": 4,
+        "offset": -1
+      },
+      "05": {
+        "label": "Tilt Warnings",
+        "start": "0x20039",
+        "encoding": "int",
+        "min": 1,
+        "max": 10,
+        "default": 3,
+        "offset": -1,
+        "suffix": " BEFORE TILT"
+      },
+      "06": {
+        "label": "Warning Delay",
+        "start": "0x20089",
+        "encoding": "int",
+        "min": 5,
+        "max": 15,
+        "default": 6,
+        "scale": 0.1,
+        "suffix": " SECONDS"
+      },
+      "07": {
+        "label": "Video Mode Start Speed",
+        "start": "0x2003C",
+        "encoding": "int",
+        "min": 3,
+        "max": 5,
+        "default": 4,
+        "scale": -1,
+        "offset": 6
+      },
+      "08": {
+        "label": "SFX Volume",
+        "start": "0x2003B",
+        "encoding": "int",
+        "min": 0,
+        "max": 35,
+        "default": 25,
+        "multiple_of": 5,
+        "suffix": "/35"
+      },
+      "09": {
+        "label": "Music Volume",
+        "start": "0x2003A",
+        "encoding": "int",
+        "min": 0,
+        "max": 35,
+        "default": 20,
+        "multiple_of": 5,
+        "suffix": "/35"
+      },
+      "10": {
+        "label": "Door Warning",
+        "start": "0x2008A",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "12": {
+        "label": "Ball Search After",
+        "start": "0x20050",
+        "encoding": "int",
+        "min": 5,
+        "max": 20,
+        "default": 12,
+        "suffix": " SECONDS"
+      },
+      "13": {
+        "label": "Ball Search Intensity",
+        "start": "0x2004E",
+        "encoding": "int",
+        "length": 2,
+        "min": 2000,
+        "max": 6000,
+        "default": 4000,
+        "multiple_of": 500,
+        "scale": -1,
+        "offset": 6000
+      }
+    },
+    "Game Settings": {
+      "_notes": [
+        "Middle Shot can be set to ADV WAR/BAR 8 in the menu, but the program drops it to NORMAL USE at",
+        "the next power-up."
+      ],
+      "01": {
+        "label": "Extra Balls",
+        "start": "0x20032",
+        "encoding": "enum",
+        "values": "extra_ball5",
+        "default": 1
+      },
+      "02": {
+        "label": "Spot Pops",
+        "start": "0x20038",
+        "encoding": "int",
+        "min": 0,
+        "max": 12,
+        "default": 0,
+        "multiple_of": 4,
+        "suffix": " TO START"
+      },
+      "03": {
+        "label": "Ball Save",
+        "start": "0x20036",
+        "encoding": "int",
+        "length": 2,
+        "min": 1,
+        "max": 20,
+        "default": 5,
+        "suffix": " SECONDS"
+      },
+      "04": {
+        "label": "Replay Value",
+        "start": "0x20042",
+        "encoding": "int",
+        "length": 4,
+        "min": 10000000,
+        "max": 950000000,
+        "default": 50000000
+      },
+      "05": {
+        "label": "Allow Replay",
+        "start": "0x20048",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "06": {
+        "label": "Allow Match",
+        "start": "0x2003D",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "07": {
+        "label": "Tournament",
+        "start": "0x20049",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "08": {
+        "label": "Extra Ball At",
+        "start": "0x20047",
+        "encoding": "int",
+        "min": 4,
+        "max": 30,
+        "default": 10,
+        "multiple_of": 2,
+        "suffix": " EVPS"
+      },
+      "09": {
+        "label": "Combo Timer",
+        "start": "0x20046",
+        "encoding": "int",
+        "min": 3,
+        "max": 15,
+        "default": 6,
+        "suffix": " SECONDS"
+      },
+      "10": {
+        "label": "Video Mode",
+        "start": "0x2004D",
+        "encoding": "enum",
+        "values": [
+          "NO THEY SUCK",
+          "YES"
+        ],
+        "default": 1
+      },
+      "11": {
+        "label": "Zero Point Ball",
+        "start": "0x2004C",
+        "encoding": "enum",
+        "values": [
+          "PLAY BETTER",
+          "ANOTHER TRY"
+        ],
+        "default": 1
+      },
+      "12": {
+        "label": "Scoop Save Time",
+        "start": "0x2004A",
+        "encoding": "int",
+        "length": 2,
+        "min": 10,
+        "max": 5010,
+        "default": 1510,
+        "offset": -10,
+        "suffix": " MILLISECOND"
+      },
+      "13": {
+        "label": "Scoop Save When?",
+        "start": "0x20087",
+        "encoding": "enum",
+        "values": [
+          "ALWAYS",
+          "NOT IN MULTIBALL"
+        ],
+        "default": 0
+      },
+      "14": {
+        "label": "Flipper Attract",
+        "start": "0x20055",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "15": {
+        "label": "Middle Shot",
+        "start": "0x20088",
+        "encoding": "int",
+        "min": 0,
+        "max": 4,
+        "default": 0,
+        "multiple_of": 4,
+        "prefix": "ADV WAR/BAR ",
+        "special_values": {
+          "0": "NORMAL USE"
+        }
+      },
+      "16": {
+        "label": "Spot Orb Letter",
+        "start": "0x20086",
+        "encoding": "int",
+        "min": 20,
+        "max": 100,
+        "default": 20,
+        "multiple_of": 5,
+        "suffix": " SLING HITS"
+      },
+      "17": {
+        "label": "Magnet Release",
+        "start": "0x20053",
+        "encoding": "enum",
+        "values": [
+          "NORMAL",
+          "LIGHT TUG",
+          "STRONG PUSH",
+          "SUPER ENGLISH"
+        ],
+        "default": 0
+      },
+      "18": {
+        "label": "Mode Win Music",
+        "start": "0x20083",
+        "encoding": "enum",
+        "values": [
+          "?",
+          "MOST HAUNTED",
+          "GHOST SQUAD",
+          "CHUCK RAP",
+          "USER: #WD.WAV",
+          "USER: #WE.WAV"
+        ],
+        "min": 1,
+        "max": 5,
+        "default": 1
+      },
+      "19": {
+        "label": "Ghost Burst!",
+        "start": "0x2008B",
+        "encoding": "enum",
+        "values": [
+          "SFX ONLY",
+          "SFX + VOICE"
+        ],
+        "default": 1
+      }
+    },
+    "Servo Default": {
+      "01": {
+        "label": "Door Open",
+        "start": "0x20085",
+        "encoding": "int",
+        "min": 5,
+        "max": 15,
+        "default": 5
+      },
+      "02": {
+        "label": "Door Close",
+        "start": "0x20084",
+        "encoding": "int",
+        "min": 80,
+        "max": 90,
+        "default": 90
+      },
+      "03": {
+        "label": "Target Up",
+        "start": "0x20080",
+        "encoding": "int",
+        "min": 5,
+        "max": 35,
+        "default": 5
+      },
+      "04": {
+        "label": "Target Down",
+        "start": "0x20081",
+        "encoding": "int",
+        "min": 130,
+        "max": 160,
+        "default": 160
+      },
+      "05": {
+        "label": "Hell Up",
+        "start": "0x2007F",
+        "encoding": "int",
+        "min": 150,
+        "max": 160,
+        "default": 160
+      },
+      "06": {
+        "label": "Hell Down",
+        "start": "0x2007E",
+        "encoding": "int",
+        "min": 10,
+        "max": 20,
+        "default": 10
+      }
+    },
+    "Coil Setting": {
+      "01": {
+        "label": "Flippers",
+        "start": "0x20056",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 9,
+        "default": 9
+      },
+      "02": {
+        "label": "Slings",
+        "start": "0x2005A",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 9,
+        "default": 5
+      },
+      "03": {
+        "label": "Pop Bumpers",
+        "start": "0x2005E",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 9,
+        "default": 9
+      },
+      "04": {
+        "label": "Left VUK",
+        "start": "0x20062",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 9,
+        "default": 8
+      },
+      "05": {
+        "label": "Right Scoop",
+        "start": "0x20066",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 9,
+        "default": 2
+      },
+      "06": {
+        "label": "Autolauncher",
+        "start": "0x2006A",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 9,
+        "default": 9
+      },
+      "07": {
+        "label": "Ball Loader",
+        "start": "0x2006E",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 9,
+        "default": 5
+      },
+      "08": {
+        "label": "Drain Kick",
+        "start": "0x20072",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 9,
+        "default": 2
+      }
+    }
+  },
+  "audits": {
+    "Audits": {
+      "_notes": [
+        "In menu order; entry 03 (average ball time) is Total Time divided by Balls Played. A counter",
+        "that was never cleared starts from 4294967295."
+      ],
+      "01": {
+        "label": "Earnings",
+        "start": "0x20142",
+        "encoding": "int",
+        "length": 4,
+        "scale": 0.25,
+        "prefix": "$",
+        "_notes": "coins of 25 cents"
+      },
+      "02": {
+        "label": "Games Played",
+        "start": "0x2003E",
+        "encoding": "int",
+        "length": 4
+      },
+      "04": {
+        "label": "Total Time",
+        "start": "0x20132",
+        "encoding": "int",
+        "length": 4,
+        "units": "seconds"
+      },
+      "05": {
+        "label": "Extra Balls",
+        "start": "0x20136",
+        "encoding": "int",
+        "length": 4
+      },
+      "06": {
+        "label": "Replays",
+        "start": "0x2013A",
+        "encoding": "int",
+        "length": 4
+      },
+      "07": {
+        "label": "Match Score",
+        "start": "0x2013E",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    "Not In The Menu": {
+      "01": {
+        "label": "Balls Played",
+        "start": "0x2012E",
+        "encoding": "int",
+        "length": 4
+      }
+    }
+  }
+}

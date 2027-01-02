@@ -4,11 +4,12 @@
     "Capcom 16-bit bus: 8-bit NVRAM data on D0-D7, actual data at even file positions",
     "CPU address = 0x30000000 + even_index * 2",
     "High scores stored as score/10 (scale: 10)",
-    "Small scores (regular, elite, weak kidney) stored as integers with scale 1"
+    "Small scores (regular, elite, weak kidney) stored as integers with scale 1",
+    "Live game state is in RAM. Its addresses have the two bytes of each 16-bit word swapped, which is how PinMAME stores 68000 RAM: CPU address 0x620E7 is written here as 0x620E6"
   ],
   "_fileformat": 0.8,
   "_metadata": {
-    "version": 2,
+    "version": 3,
     "copyright": [
       "Copyright (C) 2026 by Tom Collins <tom@scorbit.io>",
       "Copyright (C) 2026 by Andre Santana <herrmirto@proton.me>"
@@ -24,24 +25,50 @@
       {
         "label": "Player 1",
         "offsets": [
-          "0x3000020E",
-          "0x30000210",
-          "0x30000212",
-          "0x30000214"
+          "0x00061F33",
+          "0x00061F32",
+          "0x00061F35",
+          "0x00061F34"
         ],
         "encoding": "int",
-        "endian": "big"
+        "endian": "big",
+        "scale": 10
       },
       {
         "label": "Player 2",
         "offsets": [
-          "0x30000216",
-          "0x30000218",
-          "0x3000021A",
-          "0x3000021C"
+          "0x00061FA3",
+          "0x00061FA2",
+          "0x00061FA5",
+          "0x00061FA4"
         ],
         "encoding": "int",
-        "endian": "big"
+        "endian": "big",
+        "scale": 10
+      },
+      {
+        "label": "Player 3",
+        "offsets": [
+          "0x00062013",
+          "0x00062012",
+          "0x00062015",
+          "0x00062014"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "scale": 10
+      },
+      {
+        "label": "Player 4",
+        "offsets": [
+          "0x00062083",
+          "0x00062082",
+          "0x00062085",
+          "0x00062084"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "scale": 10
       }
     ],
     "credits": {
@@ -61,42 +88,37 @@
     "ball_count": {
       "label": "Ball Count",
       "offsets": [
-        "0x30000204"
+        "0x000620F2"
       ],
       "encoding": "int"
     },
     "current_player": {
       "label": "Current Player",
       "offsets": [
-        "0x30000206"
+        "0x000620E2"
       ],
-      "encoding": "int"
-    },
-    "tilted": {
-      "label": "Tilted",
-      "offsets": [
-        "0x30000208"
-      ],
-      "encoding": "bool"
+      "encoding": "int",
+      "offset": 1
     },
     "current_ball": {
       "label": "Current Ball",
       "offsets": [
-        "0x3000020A"
+        "0x000620E6"
       ],
-      "encoding": "int"
+      "encoding": "int",
+      "offset": 1
     },
     "player_count": {
       "label": "Player Count",
       "offsets": [
-        "0x3000020C"
+        "0x000620EA"
       ],
       "encoding": "int"
     },
     "game_over": {
       "label": "Game Over",
       "offsets": [
-        "0x30000206"
+        "0x000620EA"
       ],
       "encoding": "bool",
       "invert": true

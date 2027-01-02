@@ -17,6 +17,31 @@
     "roms": [
       "kiss15_141h"
     ],
+    "spike1": {
+      "arrays": [
+        {
+          "section": "LKRAM",
+          "chunk_id": "0xEDFEA13D",
+          "start": "0x00356840",
+          "count": 158,
+          "step": 8
+        },
+        {
+          "section": "LKRAM",
+          "chunk_id": "0x242B9532",
+          "start": "0x00356D38",
+          "count": 200,
+          "step": 16
+        },
+        {
+          "section": "LKRAM",
+          "chunk_id": "0xEE0420DD",
+          "start": "0x003579E8",
+          "count": 9,
+          "step": 40
+        }
+      ]
+    },
     "validation": {
       "checksum": [
         {

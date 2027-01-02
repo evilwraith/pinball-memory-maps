@@ -3,7 +3,10 @@
     "Every field is read from the game program's own tables through its symbols; see",
     "README.md in this directory. Addresses are the running program's memory, not",
     "offsets into the .nv file.",
-    "From the program only: not yet checked against a running game."
+    "From the program. Booted in PinMAME's SPIKE 1 driver (2026-12-29, attract only, never played):",
+    "all 129 adjustment, 134 audit and 6 high-score records hold their checks and every adjustment is",
+    "inside its limits, except Bonus Adv. Count. Inc, whose default of 0 is outside its own range and",
+    "which the game never stores. Game state and scores in play were not checked."
   ],
   "_fileformat": 0.9,
   "_metadata": {

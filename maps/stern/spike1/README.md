@@ -18,7 +18,7 @@ differ in every field), so each revision has its own map.
 Each map's `_notes` say what it was checked against. Ghostbusters LE and Game of Thrones
 LE were read on a running game; KISS LE, Whoa Nellie, Primus 1.03 and Can Crusher 1.01
 were checked by buffdriver against saved files and live memory of played games (pull
-request #212); the other four are from the program only.
+request #212); the other seven were booted in PinMAME's driver but not played.
 
 Transformers The Pin (1.0.18) is built on an older framework and has none of the
 tables below; these rules do not apply to it.
@@ -155,17 +155,35 @@ the three record arrays above, record for record:
 | `0xEE0420DD` | 32 or 40 bytes | high-score records |
 
 Element *k* is record ID *k* (element 0 is not a record), so the file runs upwards
-where memory runs downwards. A map's three validation entries already describe the
-arrays in memory (`start`, `repeat.count`, `repeat.step`), which is enough to read a
-`.nv` through an unchanged map: for an address inside an array,
+where memory runs downwards. `_metadata.spike1.arrays` in each map gives the section,
+the chunk id and the array's place in memory (`start`, `count`, `step`). To read a `.nv`
+through a map, take the newest valid version of the section and copy element *k*, for
+*k* = 1 to `count`, to
+
+```
+start + (count - k) * step
+```
+
+After that every adjustment, audit, high-score and champion address in the map reads as
+it does on a running game. In the other direction, for an address inside an array,
 
 ```
 element = count - (address - start) / step        (integer division)
 offset  = (address - start) % step
 ```
 
-and the field is at `element * step + offset` in the chunk whose elements are `step`
-bytes and number `count + 1`. `game_state` is in no file.
+`game_state` is in no file, except the fields that are adjustment records (`free_play`,
+`ball_count`, `max_credits`).
+
+### Wrestlemania
+
+The two Wrestlemania 1.35 programs are older and have no sections. They save one file,
+`/data/wwe-g1-1.35.0.r.<n>` (Pro) or `/data/wwe-g2-1.35.0.r.<n>` (LE), which is a plain
+copy of the memory from the first adjustment record on: 12,044 bytes from `0x003EB2B0`
+and 12,092 bytes from `0x003F1540`. An address is at `address - start` in the file. These
+two maps have no `_metadata.spike1`, because there are no chunks to name.
+
+### Checked
 
 This was checked on Ghostbusters LE 1.17 (two saves from PinMAME's emulator: all 175
 adjustment, 190 audit and 14 high-score checks hold, every adjustment is inside its
@@ -181,3 +199,9 @@ memory. The last three keep 32-byte high-score records, so both record sizes are
 covered, and the three chunk ids are the same on all four. Not checked: adjustment and
 high-score values of those four against the service menu, and what the other sections'
 chunks hold.
+
+Primus 1.04, Can Crusher 1.02 and the Pro models of Ghostbusters 1.17, Game of Thrones
+1.37 and KISS 1.41 were booted from Stern's packages in PinMAME's SPIKE 1 driver (attract
+only). The memory laid out from their `.nv` through `_metadata.spike1` is the running
+game's three arrays byte for byte (2,984 to 5,000 bytes), with the same three chunk ids. For the two Wrestlemania programs, run the same way, the three arrays
+are in the flat file at the offsets above, byte for byte.
