@@ -963,6 +963,7 @@
 * [Pinball][a1bbc] _pinball_
 * [Pinball (Free Play)][a022a] _pinbalfp_
 * [Pinball Champ][07248] _pinchamp_
+* [Pinball Magic (1.0.12)][34cf9] _pmv112_
 * [Pinball Pool][3e2c9] _pinpool_
 * [Pink Panther][dbe48] _pnkpnthr_
 * [Pink Panther (7-digit conversion)][5bc8d] _pnkpntr7_
@@ -1711,6 +1712,7 @@
 [32fbf]: maps/stern/whitestar/monopoly.map.json
 [337fb]: maps/williams/wpc/ww_l5.map.json
 [33eaa]: maps/capcom/bbb109.map.json
+[34cf9]: maps/capcom/pmv112.map.json
 [351b7]: maps/stern/m200/flight2m.map.json
 [35458]: maps/stern/sam/bdk_294.map.json
 [358eb]: maps/williams/system6/generic.map.json
