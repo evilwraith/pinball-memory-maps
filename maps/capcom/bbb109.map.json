@@ -1344,7 +1344,7 @@
         "default": 1
       },
       "05A": {
-        "label": "Buy in Credits",
+        "label": "Buy In Credits",
         "start": "0x3000023A",
         "encoding": "int",
         "min": 0,
@@ -2098,7 +2098,7 @@
         "endian": "big"
       },
       "19": {
-        "label": "Buy in 1",
+        "label": "Buy In 1",
         "offsets": [
           "0x300007F6",
           "0x300007F8",
@@ -2109,7 +2109,7 @@
         "endian": "big"
       },
       "20": {
-        "label": "Buy in 2",
+        "label": "Buy In 2",
         "offsets": [
           "0x300007FE",
           "0x30000800",
@@ -2120,7 +2120,7 @@
         "endian": "big"
       },
       "21": {
-        "label": "Buy in 3+",
+        "label": "Buy In 3+",
         "offsets": [
           "0x30000806",
           "0x30000808",
@@ -2301,7 +2301,7 @@
         "endian": "big"
       },
       "12": {
-        "label": "Brawl Jackpot 2x1",
+        "label": "Brawl Jackpot 2X1",
         "offsets": [
           "0x30000382",
           "0x30000384"
@@ -2310,7 +2310,7 @@
         "endian": "big"
       },
       "13": {
-        "label": "Brawl Jackpot 2x2",
+        "label": "Brawl Jackpot 2X2",
         "offsets": [
           "0x30000386",
           "0x30000388"
@@ -2319,7 +2319,7 @@
         "endian": "big"
       },
       "14": {
-        "label": "Brawl Jackpot 2x3",
+        "label": "Brawl Jackpot 2X3",
         "offsets": [
           "0x3000038A",
           "0x3000038C"

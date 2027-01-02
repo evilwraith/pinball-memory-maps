@@ -179,6 +179,7 @@
 * [Bram Stoker's Dracula (P-12 LED Ghost Fix)][795ff] _drac_p12_
 * [Breakshot (1.2)][0d40b] _bsv102_
 * [Breakshot (1.3)][2bf35] _bsv103_
+* [Breakshot (Beta 1.5)][2033e] _bsb105_
 * [Breakshot (Redemption 1.0)][cac30] _bsv100r_
 * [Breakshot (Redemption 1.2)][015f1] _bsv102r_
 * [Buck Rogers][3e2c9] _buckrgrs_
@@ -418,6 +419,9 @@
 * [Flintstones, The (LX-4)][e5cbd] _fs_lx4_
 * [Flintstones, The (LX-5)][c3783] _fs_lx5_
 * [Flintstones, The (LX-5, SP-2)][c3783] _fs_sp2_
+* [Flipper Football (1.01)][a586a] _ffv101_
+* [Flipper Football (1.03)][f8857] _ffv103_
+* [Flipper Football (1.04)][3932e] _ffv104_
 * [Force II][dbe48] _forceii_
 * [Force II (7-digit conversion)][5bc8d] _forceii7_
 * [Frankenstein, Mary Shelley's][923be] _frankst_
@@ -964,6 +968,7 @@
 * [Pinball (Free Play)][a022a] _pinbalfp_
 * [Pinball Champ][07248] _pinchamp_
 * [Pinball Magic (1.0.12)][34cf9] _pmv112_
+* [Pinball Magic (Redemption 1.0.12)][3c559] _pmv112r_
 * [Pinball Pool][3e2c9] _pinpool_
 * [Pink Panther][dbe48] _pnkpnthr_
 * [Pink Panther (7-digit conversion)][5bc8d] _pnkpntr7_
@@ -1007,6 +1012,7 @@
 * [Pokerino (L-1)][a910a] _pkrno_l1_
 * [Polar Explorer][797e4] _polar_
 * [Police Force (LA-4)][5b6d2] _polic_l4_
+* [Pool Player (1.0)][3183c] _pp100_
 * [Pool Sharks (LA-7)][098e2] _pool_l7_
 * [Popeye Saves The Earth (DX-5 LED Ghost Fix)][070ac] _pop_dx5_
 * [Popeye Saves The Earth (LA-4)][070ac] _pop_la4_
@@ -1682,6 +1688,7 @@
 [1d5c6]: maps/williams/wpc/ij_p2.map.json
 [1d953]: maps/bally/as-2518-35/blakpyra.map.json
 [1f1b2]: maps/sega/whitestar/startrp.map.json
+[2033e]: maps/capcom/bsb105.map.json
 [2062d]: maps/williams/system11/bnzai_l3.map.json
 [22576]: maps/stern/spike1/wwe_135.map.json
 [2266b]: maps/stern/whitestar/shrky207.map.json
@@ -1707,6 +1714,7 @@
 [2d1e1]: maps/williams/wpc/tz_h7.map.json
 [2fa8b]: maps/bally/as-2518-35/system-rom-52-freeplay.map.json
 [30a02]: maps/stern/sam/im_186.map.json
+[3183c]: maps/capcom/pp100.map.json
 [31f53]: maps/bally/as-2518-35/centaur.map.json
 [32d13]: maps/dataeast/version3/tomy_400.map.json
 [32fbf]: maps/stern/whitestar/monopoly.map.json
@@ -1724,6 +1732,7 @@
 [38214]: maps/williams/system11/mousn_l4.map.json
 [38a35]: maps/stern/sam/twenty4_150.map.json
 [3913e]: maps/dataeast/version2/mnfb_c27.map.json
+[3932e]: maps/capcom/ffv104.map.json
 [393ac]: maps/williams/wpc/nbaf_11.map.json
 [39b20]: maps/stern/sam/acd_170h.map.json
 [39b25]: maps/williams/wpc/cv_20h.map.json
@@ -1732,6 +1741,7 @@
 [3b3c4]: maps/williams/wpc/corv_lx2.map.json
 [3b5ca]: maps/williams/wpc/dm_la1.map.json
 [3b983]: maps/dataeast/version1/lwar_a83.map.json
+[3c559]: maps/capcom/pmv112r.map.json
 [3e2c9]: maps/gottlieb/system1/system1-generic.map.json
 [3e347]: maps/williams/system9/sshtl_l7.map.json
 [3ec51]: maps/williams/wpc/tafg_lx3.map.json
@@ -1928,6 +1938,7 @@
 [a26fb]: maps/bally/as-2518-35/spectrum.map.json
 [a53d8]: maps/taito/obaoba.map.json
 [a540f]: maps/stern/spike1/gbust_117h.map.json
+[a586a]: maps/capcom/ffv101.map.json
 [a5e13]: maps/williams/wpc/mm_05.map.json
 [a62f1]: maps/williams/system11/tsptr_l3.map.json
 [a6d50]: maps/williams/wpc/cv_11.map.json
@@ -2087,6 +2098,7 @@
 [f627b]: maps/gottlieb/system3/wipeout.map.json
 [f64d8]: maps/gottlieb/system80b/80b-8digit-C-12KB.map.json
 [f8286]: maps/williams/wpc/sttng_p4.map.json
+[f8857]: maps/capcom/ffv103.map.json
 [f8e34]: maps/bally/as-2518-35/frontier-freeplay.map.json
 [f915c]: maps/sega/whitestar/xfiles.map.json
 [f9adc]: maps/gottlieb/system3/cueball.map.json

@@ -1082,7 +1082,7 @@
         "default": 1
       },
       "05A": {
-        "label": "Buy in Credits",
+        "label": "Buy In Credits",
         "start": "0x3000023A",
         "encoding": "int",
         "min": 0,
@@ -1836,7 +1836,7 @@
         "endian": "big"
       },
       "19": {
-        "label": "Buy in 1",
+        "label": "Buy In 1",
         "offsets": [
           "0x30000786",
           "0x30000788",
@@ -1847,7 +1847,7 @@
         "endian": "big"
       },
       "20": {
-        "label": "Buy in 2",
+        "label": "Buy In 2",
         "offsets": [
           "0x3000078E",
           "0x30000790",
@@ -1858,7 +1858,7 @@
         "endian": "big"
       },
       "21": {
-        "label": "Buy in 3+",
+        "label": "Buy In 3+",
         "offsets": [
           "0x30000796",
           "0x30000798",
