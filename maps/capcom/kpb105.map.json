@@ -3,11 +3,21 @@
     "Kingpin (1996, Capcom).",
     "Capcom 16-bit bus: 8-bit NVRAM data on D0-D7, actual data at even file positions.",
     "CPU address = 0x30000000 + even_index * 2.",
-    "Scores stored as score/10 (scale: 10). Verified against PINemHi output."
+    "Scores stored as score/10 (scale: 10). Verified against PINemHi output.",
+    "Live game state is in RAM. Its addresses have the two bytes of each 16-bit word swapped, which",
+    "is how PinMAME stores 68000 RAM: CPU address 0x3BBAF is written here as 0x3BBAE.",
+    "The program keeps a working copy of all this in RAM and writes changes through to the NVRAM. The",
+    "NVRAM has one copy and a 32-bit checksum, 0xDEADC0DE plus the sum of the data bytes from",
+    "0x3000028C up, stored twice (0x3000007C and 0x30000284, 4 bytes, big endian); with a wrong sum",
+    "the program resets everything to factory settings at power-up. The map format has no description",
+    "for that sum, so the settings are for reading only.",
+    "A3 entry 01 is stored as a total; the menu divides it by Total Finished Balls and calls it",
+    "Average Ball Time. Settings and audits are from the menu records in the ROM. Game state was read",
+    "in played games in PinMAME (2027-01-02)."
   ],
-  "_fileformat": 0.8,
+  "_fileformat": 0.9,
   "_metadata": {
-    "version": 2,
+    "version": 3,
     "copyright": [
       "Copyright (C) 2026 by Tom Collins <tom@scorbit.io>"
     ],
@@ -16,7 +26,151 @@
     "roms": [
       "kpb105",
       "kpv106"
-    ]
+    ],
+    "values": {
+      "no_yes": [
+        "No",
+        "Yes"
+      ],
+      "errors": [
+        "Disable ALL",
+        "Report ALL",
+        "Disable Momentaries"
+      ]
+    }
+  },
+  "game_state": {
+    "scores": [
+      {
+        "label": "Player 1",
+        "offsets": [
+          "0x00039AEF",
+          "0x00039AEE",
+          "0x00039AF1",
+          "0x00039AF0"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "scale": 10
+      },
+      {
+        "label": "Player 2",
+        "offsets": [
+          "0x0003A31D",
+          "0x0003A31C",
+          "0x0003A31F",
+          "0x0003A31E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "scale": 10
+      },
+      {
+        "label": "Player 3",
+        "offsets": [
+          "0x0003AB4B",
+          "0x0003AB4A",
+          "0x0003AB4D",
+          "0x0003AB4C"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "scale": 10
+      },
+      {
+        "label": "Player 4",
+        "offsets": [
+          "0x0003B379",
+          "0x0003B378",
+          "0x0003B37B",
+          "0x0003B37A"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "scale": 10
+      }
+    ],
+    "credits": {
+      "label": "Credits",
+      "offsets": [
+        "0x300025C8",
+        "0x300025CA"
+      ],
+      "encoding": "int",
+      "endian": "big"
+    },
+    "max_credits": {
+      "label": "Max Credits",
+      "offsets": [
+        "0x300028FC",
+        "0x300028FE"
+      ],
+      "encoding": "int",
+      "endian": "big",
+      "default": 20
+    },
+    "free_play": {
+      "label": "Free Play",
+      "start": "0x30002868",
+      "encoding": "bool"
+    },
+    "ball_count": {
+      "label": "Ball Count",
+      "start": "0x30002830",
+      "encoding": "int"
+    },
+    "current_player": {
+      "label": "Current Player",
+      "start": "0x0003BBAC",
+      "encoding": "int",
+      "offset": 1
+    },
+    "current_ball": {
+      "label": "Current Ball",
+      "start": "0x0003BBAE",
+      "encoding": "int",
+      "offset": 1
+    },
+    "player_count": {
+      "label": "Player Count",
+      "start": "0x0003BBD4",
+      "encoding": "int"
+    },
+    "tilted": {
+      "label": "Tilted",
+      "start": "0x0003BBB2",
+      "encoding": "bool"
+    },
+    "game_over": {
+      "label": "Game Over",
+      "start": "0x0003BBB4",
+      "encoding": "bool",
+      "mask": "0x0E",
+      "invert": true,
+      "_notes": "state of the program: 1 attract, 2 to 15 in a game, 16 match, 17 game over"
+    },
+    "volume": {
+      "label": "Volume",
+      "offsets": [
+        "0x300025C0",
+        "0x300025C2"
+      ],
+      "encoding": "int",
+      "endian": "big",
+      "default": 8
+    },
+    "replay": {
+      "label": "Replay Score",
+      "offsets": [
+        "0x300027E0",
+        "0x300027E2",
+        "0x300027E4",
+        "0x300027E6"
+      ],
+      "encoding": "int",
+      "endian": "big",
+      "scale": 10
+    }
   },
   "high_scores": [
     {
@@ -271,5 +425,4800 @@
         "scale": 10
       }
     }
-  ]
+  ],
+  "adjustments": {
+    "B1 Standard Adjustments": {
+      "01": {
+        "label": "Balls Per Game",
+        "start": "0x30002830",
+        "encoding": "int",
+        "min": 0,
+        "max": 10,
+        "default": 3
+      },
+      "02": {
+        "label": "Tilt Warnings",
+        "start": "0x30002864",
+        "encoding": "int",
+        "min": 0,
+        "max": 10,
+        "default": 2
+      },
+      "03": {
+        "label": "Attract Mode Sounds",
+        "start": "0x3000282E",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "04": {
+        "label": "Allow Replay",
+        "start": "0x300027DC",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "04A": {
+        "label": "Replay Percent",
+        "start": "0x300027DE",
+        "encoding": "int",
+        "min": 1,
+        "max": 99,
+        "default": 10
+      },
+      "04B": {
+        "label": "Replay Start Score",
+        "offsets": [
+          "0x300027E0",
+          "0x300027E2",
+          "0x300027E4",
+          "0x300027E6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4294967295,
+        "scale": 10,
+        "default": 50000000
+      },
+      "04C": {
+        "label": "Allow Replay Bump",
+        "start": "0x300027F0",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "04D": {
+        "label": "Replay Indicator",
+        "start": "0x300027F2",
+        "encoding": "enum",
+        "values": [
+          "Off",
+          "On"
+        ],
+        "default": 0
+      },
+      "04E": {
+        "label": "Replay Credits to Award",
+        "offsets": [
+          "0x300027C4",
+          "0x300027C6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "04F": {
+        "label": "Replay Balls to Award",
+        "offsets": [
+          "0x300027C8",
+          "0x300027CA"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 1
+      },
+      "04G": {
+        "label": "Replay Tickets to Award",
+        "offsets": [
+          "0x300027CC",
+          "0x300027CE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "04H": {
+        "label": "Replay Tokens to Award",
+        "offsets": [
+          "0x300027D0",
+          "0x300027D2"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "04I": {
+        "label": "Replay Points to Award",
+        "offsets": [
+          "0x300027D4",
+          "0x300027D6",
+          "0x300027D8",
+          "0x300027DA"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4294967295,
+        "scale": 10,
+        "default": 0
+      },
+      "04J": {
+        "label": "Coin Door Replay",
+        "start": "0x300027F4",
+        "encoding": "enum",
+        "values": [
+          "Off",
+          "On"
+        ],
+        "default": 1
+      },
+      "05": {
+        "label": "Allow HSTD",
+        "start": "0x3000282C",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "05A": {
+        "label": "HSTD First Score",
+        "offsets": [
+          "0x30002814",
+          "0x30002816",
+          "0x30002818",
+          "0x3000281A"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4294967295,
+        "scale": 10,
+        "default": 250000000
+      },
+      "05B": {
+        "label": "HSTD Last Score",
+        "offsets": [
+          "0x3000281C",
+          "0x3000281E",
+          "0x30002820",
+          "0x30002822"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4294967295,
+        "scale": 10,
+        "default": 50000000
+      },
+      "05C": {
+        "label": "Credits for Grand Champ.",
+        "offsets": [
+          "0x3000284C",
+          "0x3000284E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 1
+      },
+      "05D": {
+        "label": "Tickets for Grand Champ.",
+        "offsets": [
+          "0x30002850",
+          "0x30002852"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "05E": {
+        "label": "Tokens for Grand Champ.",
+        "offsets": [
+          "0x30002854",
+          "0x30002856"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "05F": {
+        "label": "Credits for #1-4 Scores",
+        "offsets": [
+          "0x30002858",
+          "0x3000285A"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 1
+      },
+      "05G": {
+        "label": "Tickets for #1-4 Scores",
+        "offsets": [
+          "0x3000285C",
+          "0x3000285E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "05H": {
+        "label": "Tokens for #1-4 Scores",
+        "offsets": [
+          "0x30002860",
+          "0x30002862"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "05I": {
+        "label": "Games Till Reset HSTD",
+        "offsets": [
+          "0x30002824",
+          "0x30002826"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 10000,
+        "default": 250
+      },
+      "06": {
+        "label": "Match Percent",
+        "start": "0x3000286A",
+        "encoding": "int",
+        "min": 0,
+        "max": 95,
+        "default": 8
+      },
+      "06A": {
+        "label": "Match Credits to Award",
+        "offsets": [
+          "0x3000286C",
+          "0x3000286E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 1
+      },
+      "06B": {
+        "label": "Match Tickets to Award",
+        "offsets": [
+          "0x30002870",
+          "0x30002872"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "06C": {
+        "label": "Match Tokens to Award",
+        "offsets": [
+          "0x30002874",
+          "0x30002876"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "07": {
+        "label": "Special Allowed",
+        "start": "0x30002832",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "07A": {
+        "label": "Special Credits to Award",
+        "offsets": [
+          "0x30002834",
+          "0x30002836"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 1
+      },
+      "07B": {
+        "label": "Special Balls to Award",
+        "offsets": [
+          "0x30002838",
+          "0x3000283A"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "07C": {
+        "label": "Special Tickets to Award",
+        "offsets": [
+          "0x3000283C",
+          "0x3000283E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "07D": {
+        "label": "Special Tokens to Award",
+        "offsets": [
+          "0x30002840",
+          "0x30002842"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "07E": {
+        "label": "Special Points to Award",
+        "offsets": [
+          "0x30002844",
+          "0x30002846",
+          "0x30002848",
+          "0x3000284A"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4294967295,
+        "scale": 10,
+        "default": 0
+      },
+      "08": {
+        "label": "Extra Ball Allowed",
+        "start": "0x300027F8",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "08A": {
+        "label": "Ex.Ball Credits to Award",
+        "offsets": [
+          "0x300027FC",
+          "0x300027FE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "08B": {
+        "label": "Ex.Ball Balls to Award",
+        "offsets": [
+          "0x30002800",
+          "0x30002802"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 1
+      },
+      "08C": {
+        "label": "Ex.Ball Tickets to Award",
+        "offsets": [
+          "0x30002804",
+          "0x30002806"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "08D": {
+        "label": "Ex.Ball Tokens to Award",
+        "offsets": [
+          "0x30002808",
+          "0x3000280A"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "08E": {
+        "label": "Ex.Ball Points to Award",
+        "offsets": [
+          "0x3000280C",
+          "0x3000280E",
+          "0x30002810",
+          "0x30002812"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4294967295,
+        "scale": 10,
+        "default": 0
+      },
+      "09": {
+        "label": "Set Game Location",
+        "offsets": [
+          "0x3000288C",
+          "0x3000288E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 65535,
+        "default": 0
+      },
+      "10": {
+        "label": "Set Machine ID",
+        "offsets": [
+          "0x30002888",
+          "0x3000288A"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 65535,
+        "default": 0
+      },
+      "11": {
+        "label": "Free Play",
+        "start": "0x30002868",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "12": {
+        "label": "Play Mode",
+        "start": "0x30002866",
+        "encoding": "enum",
+        "values": [
+          "Normal",
+          "Tournament - XBall ON",
+          "Tournament - Xball OFF"
+        ],
+        "default": 0
+      },
+      "13": {
+        "label": "Sol. Voltage Percent",
+        "start": "0x30002966",
+        "encoding": "int",
+        "min": 0,
+        "max": 90,
+        "default": 10
+      },
+      "14": {
+        "label": "Show Message of the Day",
+        "start": "0x3000060A",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "15": {
+        "label": "Service Message",
+        "start": "0x30002FA2",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "16": {
+        "label": "Change Flipper Strength",
+        "start": "0x3000291E",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "16A": {
+        "label": "L. Flipper Strength",
+        "start": "0x30002920",
+        "encoding": "int",
+        "min": 4,
+        "max": 32,
+        "default": 25
+      },
+      "16B": {
+        "label": "R. Flipper Strength",
+        "start": "0x30002922",
+        "encoding": "int",
+        "min": 4,
+        "max": 32,
+        "default": 25
+      },
+      "17": {
+        "label": "Ticket Dispenser",
+        "start": "0x30002918",
+        "encoding": "enum",
+        "values": [
+          "None",
+          "Standard Ticket"
+        ],
+        "default": 0
+      },
+      "17A": {
+        "label": "Buyin Tickets",
+        "offsets": [
+          "0x30002878",
+          "0x3000287A"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "17B": {
+        "label": "Game Over Tickets",
+        "offsets": [
+          "0x30002880",
+          "0x30002882"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "18": {
+        "label": "Token Dispenser",
+        "start": "0x3000291A",
+        "encoding": "enum",
+        "values": [
+          "None",
+          "BallyWulff Dispenser",
+          "Coin Controls Dispenser",
+          "Coin C. Hopper, Red",
+          "C.C.Hopper, Purple,Grn",
+          "C.C.Hop. Gry,Blk,Brn,Blu",
+          "C.C.Hopper Italy",
+          "Romstar cd95a",
+          "Asahi cd-200 to cd-1300"
+        ],
+        "default": 0
+      },
+      "18A": {
+        "label": "Buyin Tokens",
+        "offsets": [
+          "0x3000287C",
+          "0x3000287E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "18B": {
+        "label": "Game Over Tokens",
+        "offsets": [
+          "0x30002884",
+          "0x30002886"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "18C": {
+        "label": "Dispense 1 at A Time",
+        "start": "0x3000291C",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      }
+    },
+    "B2 Game Adjustments": {
+      "01": {
+        "label": "Ball Saver Time",
+        "start": "0x30002FA0",
+        "encoding": "int",
+        "min": 0,
+        "max": 255,
+        "default": 8
+      },
+      "02": {
+        "label": "Drop Target Diff.",
+        "start": "0x30003174",
+        "encoding": "enum",
+        "values": [
+          "Easy",
+          "Normal",
+          "Hard"
+        ],
+        "default": 1
+      },
+      "03": {
+        "label": "King Pin Memory",
+        "start": "0x30003176",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "04": {
+        "label": "Easy Locks",
+        "offsets": [
+          "0x30003178",
+          "0x3000317A"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 999,
+        "default": 9
+      },
+      "05": {
+        "label": "Gunwheel Penalty",
+        "start": "0x3000317C",
+        "encoding": "int",
+        "min": 0,
+        "max": 5,
+        "default": 0
+      },
+      "06": {
+        "label": "Charmed Life Via K.I.N.G.P.I.N.",
+        "start": "0x3000317E",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "06A": {
+        "label": "Charmed Life Initial Hits",
+        "start": "0x30003180",
+        "encoding": "int",
+        "min": 2,
+        "max": 12,
+        "default": 6
+      },
+      "06B": {
+        "label": "Charmed Life Delta Hits",
+        "start": "0x30003182",
+        "encoding": "int",
+        "min": 0,
+        "max": 10,
+        "default": 2
+      },
+      "07": {
+        "label": "Charmed Life Via Score",
+        "offsets": [
+          "0x30003184",
+          "0x30003186",
+          "0x30003188",
+          "0x3000318A"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4294967295,
+        "scale": 10,
+        "default": 0
+      },
+      "08A": {
+        "label": "Mode Start",
+        "start": "0x300031B8",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08B": {
+        "label": "Mode Start: Uses",
+        "offsets": [
+          "0x300031BC",
+          "0x300031BE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08C": {
+        "label": "Get Gun",
+        "start": "0x300031C0",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08D": {
+        "label": "Get Gun: Uses",
+        "offsets": [
+          "0x300031C4",
+          "0x300031C6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08E": {
+        "label": "Heist Spinner",
+        "start": "0x300031C8",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08F": {
+        "label": "Heist Spinner: Uses",
+        "offsets": [
+          "0x300031CC",
+          "0x300031CE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08G": {
+        "label": "Jackpot Jump",
+        "start": "0x300031D0",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08H": {
+        "label": "Jackpot Jump: Uses",
+        "offsets": [
+          "0x300031D4",
+          "0x300031D6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08I": {
+        "label": "Goods Loops",
+        "start": "0x300031D8",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08J": {
+        "label": "Goods Loops: Uses",
+        "offsets": [
+          "0x300031DC",
+          "0x300031DE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08K": {
+        "label": "Payoff",
+        "start": "0x300031E0",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08L": {
+        "label": "Payoff: Uses",
+        "offsets": [
+          "0x300031E4",
+          "0x300031E6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08M": {
+        "label": "Double Cross",
+        "start": "0x300031E8",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08N": {
+        "label": "Double Cross: Uses",
+        "offsets": [
+          "0x300031EC",
+          "0x300031EE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08O": {
+        "label": "Vault Treasures",
+        "start": "0x30003218",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08P": {
+        "label": "Vault Treasures: Uses",
+        "offsets": [
+          "0x3000321C",
+          "0x3000321E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08Q": {
+        "label": "Vault Maze Best Shot",
+        "start": "0x300031F8",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08R": {
+        "label": "Vault Maze Best Shot: Uses",
+        "offsets": [
+          "0x300031FC",
+          "0x300031FE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08S": {
+        "label": "Vault Maze Shot",
+        "start": "0x30003200",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08T": {
+        "label": "Vault Maze Shot: Uses",
+        "offsets": [
+          "0x30003204",
+          "0x30003206"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08U": {
+        "label": "Vault Found",
+        "start": "0x30003208",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08V": {
+        "label": "Vault Found: Uses",
+        "offsets": [
+          "0x3000320C",
+          "0x3000320E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08W": {
+        "label": "Mball Vault",
+        "start": "0x30003210",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08X": {
+        "label": "Mball Vault: Uses",
+        "offsets": [
+          "0x30003214",
+          "0x30003216"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08Y": {
+        "label": "Boss Kill",
+        "start": "0x30003220",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08Z": {
+        "label": "Boss Kill: Uses",
+        "offsets": [
+          "0x30003224",
+          "0x30003226"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08AA": {
+        "label": "Game Start",
+        "start": "0x30003228",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08AB": {
+        "label": "Skill Shot",
+        "start": "0x30003230",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08AC": {
+        "label": "Skill Shot: Uses",
+        "offsets": [
+          "0x30003234",
+          "0x30003236"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08AD": {
+        "label": "Low Powermeter",
+        "start": "0x30003238",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08AE": {
+        "label": "Low Powermeter: Uses",
+        "offsets": [
+          "0x3000323C",
+          "0x3000323E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 1
+      },
+      "08AF": {
+        "label": "Drop King 1",
+        "start": "0x30003240",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 6
+      },
+      "08AG": {
+        "label": "Drop King 1: Uses",
+        "offsets": [
+          "0x30003244",
+          "0x30003246"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08AH": {
+        "label": "Drop King 2",
+        "start": "0x30003248",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08AI": {
+        "label": "Drop King 2: Uses",
+        "offsets": [
+          "0x3000324C",
+          "0x3000324E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08AJ": {
+        "label": "Drop Pin 1",
+        "start": "0x30003250",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 6
+      },
+      "08AK": {
+        "label": "Drop Pin 1: Uses",
+        "offsets": [
+          "0x30003254",
+          "0x30003256"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08AL": {
+        "label": "Drop Pin 2",
+        "start": "0x30003258",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08AM": {
+        "label": "Drop Pin 2: Uses",
+        "offsets": [
+          "0x3000325C",
+          "0x3000325E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08AN": {
+        "label": "Drop Kingpin 1",
+        "start": "0x30003260",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08AO": {
+        "label": "Drop Kingpin 1: Uses",
+        "offsets": [
+          "0x30003264",
+          "0x30003266"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08AP": {
+        "label": "Drop Kingpin 2",
+        "start": "0x30003268",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 12
+      },
+      "08AQ": {
+        "label": "Drop Kingpin 2: Uses",
+        "offsets": [
+          "0x3000326C",
+          "0x3000326E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08AR": {
+        "label": "Lovegun Lock",
+        "start": "0x30003270",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08AS": {
+        "label": "Lovegun Lock: Uses",
+        "offsets": [
+          "0x30003274",
+          "0x30003276"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08AT": {
+        "label": "Mball Raid",
+        "start": "0x30003278",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08AU": {
+        "label": "Mball Raid: Uses",
+        "offsets": [
+          "0x3000327C",
+          "0x3000327E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08AV": {
+        "label": "Mball Fury",
+        "start": "0x30003280",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08AW": {
+        "label": "Mball Fury: Uses",
+        "offsets": [
+          "0x30003284",
+          "0x30003286"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08AX": {
+        "label": "Mball Armsrace",
+        "start": "0x30003288",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08AY": {
+        "label": "Mball Armsrace: Uses",
+        "offsets": [
+          "0x3000328C",
+          "0x3000328E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08AZ": {
+        "label": "Captive Ball",
+        "start": "0x30003290",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08BA": {
+        "label": "Captive Ball: Uses",
+        "offsets": [
+          "0x30003294",
+          "0x30003296"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08BB": {
+        "label": "Hotel Lex",
+        "start": "0x30003298",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08BC": {
+        "label": "Hotel Lex: Uses",
+        "offsets": [
+          "0x3000329C",
+          "0x3000329E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08BD": {
+        "label": "Top Lanes",
+        "start": "0x300032A0",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 11
+      },
+      "08BE": {
+        "label": "Top Lanes: Uses",
+        "offsets": [
+          "0x300032A4",
+          "0x300032A6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 255
+      },
+      "08BF": {
+        "label": "Two Way Combo",
+        "start": "0x300032A8",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08BG": {
+        "label": "Two Way Combo: Uses",
+        "offsets": [
+          "0x300032AC",
+          "0x300032AE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08BH": {
+        "label": "Three Way Combo",
+        "start": "0x300032B0",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08BI": {
+        "label": "Three Way Combo: Uses",
+        "offsets": [
+          "0x300032B4",
+          "0x300032B6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08BJ": {
+        "label": "Four Way Combo",
+        "start": "0x300032B8",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08BK": {
+        "label": "Four Way Combo: Uses",
+        "offsets": [
+          "0x300032BC",
+          "0x300032BE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08BL": {
+        "label": "Five Way Combo",
+        "start": "0x300032C0",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08BM": {
+        "label": "Five Way Combo: Uses",
+        "offsets": [
+          "0x300032C4",
+          "0x300032C6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08BN": {
+        "label": "One Orbit Right",
+        "start": "0x300032C8",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08BO": {
+        "label": "One Orbit Right: Uses",
+        "offsets": [
+          "0x300032CC",
+          "0x300032CE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08BP": {
+        "label": "One Orbit Left",
+        "start": "0x300032D0",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08BQ": {
+        "label": "One Orbit Left: Uses",
+        "offsets": [
+          "0x300032D4",
+          "0x300032D6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08BR": {
+        "label": "Two Orbits",
+        "start": "0x300032D8",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08BS": {
+        "label": "Two Orbits: Uses",
+        "offsets": [
+          "0x300032DC",
+          "0x300032DE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08BT": {
+        "label": "Three Orbits",
+        "start": "0x300032E0",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08BU": {
+        "label": "Three Orbits: Uses",
+        "offsets": [
+          "0x300032E4",
+          "0x300032E6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08BV": {
+        "label": "One Ramp Left",
+        "start": "0x300032E8",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08BW": {
+        "label": "One Ramp Left: Uses",
+        "offsets": [
+          "0x300032EC",
+          "0x300032EE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08BX": {
+        "label": "One Ramp Right",
+        "start": "0x300032F0",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08BY": {
+        "label": "One Ramp Right: Uses",
+        "offsets": [
+          "0x300032F4",
+          "0x300032F6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08BZ": {
+        "label": "Two Alternate Ramps",
+        "start": "0x300032F8",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08CA": {
+        "label": "Two Alternate Ramps: Uses",
+        "offsets": [
+          "0x300032FC",
+          "0x300032FE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08CB": {
+        "label": "Three Alternate Ramps",
+        "start": "0x30003300",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08CC": {
+        "label": "Three Alternate Ramps: Uses",
+        "offsets": [
+          "0x30003304",
+          "0x30003306"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08CD": {
+        "label": "Left Lex Standup",
+        "start": "0x30003308",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08CE": {
+        "label": "Left Lex Standup: Uses",
+        "offsets": [
+          "0x3000330C",
+          "0x3000330E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08CF": {
+        "label": "Right Lex Standup",
+        "start": "0x30003310",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08CG": {
+        "label": "Right Lex Standup: Uses",
+        "offsets": [
+          "0x30003314",
+          "0x30003316"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08CH": {
+        "label": "Ramps Standup",
+        "start": "0x30003318",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08CI": {
+        "label": "Ramps Standup: Uses",
+        "offsets": [
+          "0x3000331C",
+          "0x3000331E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08CJ": {
+        "label": "Upper Right Standup",
+        "start": "0x30003320",
+        "encoding": "enum",
+        "values": [
+          "Nothing",
+          "Roving Powerup Arrow(1 unit)",
+          "Roving Powerup Arrow(2 units)",
+          "Roving Powerup Arrow(3 units)",
+          "Roving Powerup Arrow(4 units)",
+          "Roving Powerup Arrow(5 units)",
+          "Powerup Arrow(1 unit)",
+          "Powerup Arrow(2 units)",
+          "Powerup Arrow(3 units)",
+          "Powerup Arrow(4 units)",
+          "Powerup Arrow(5 units)",
+          "1 Time Unit",
+          "2 Time Units",
+          "3 Time Units",
+          "4 Time Units",
+          "5 Time Units"
+        ],
+        "default": 0
+      },
+      "08CK": {
+        "label": "Upper Right Standup: Uses",
+        "offsets": [
+          "0x30003324",
+          "0x30003326"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 255,
+        "special_values": {
+          "0": "Use overall",
+          "255": "Unlimited"
+        },
+        "default": 0
+      },
+      "08CL": {
+        "label": "Overall Usage/Mode",
+        "start": "0x30003328",
+        "encoding": "int",
+        "min": 1,
+        "max": 254,
+        "default": 5
+      },
+      "08CM": {
+        "label": "Power-Up Memory",
+        "start": "0x3000332A",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "08CN": {
+        "label": "Allow Stacked Power-Ups",
+        "start": "0x3000332C",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "08CO": {
+        "label": "Seconds Per Unit",
+        "start": "0x3000332E",
+        "encoding": "int",
+        "min": 1,
+        "max": 60,
+        "default": 10
+      },
+      "08CP": {
+        "label": "1st Min Seconds/Unit",
+        "start": "0x30003330",
+        "encoding": "int",
+        "min": 1,
+        "max": 60,
+        "default": 40
+      },
+      "08CQ": {
+        "label": "2nd Min Seconds/Unit",
+        "start": "0x30003332",
+        "encoding": "int",
+        "min": 1,
+        "max": 60,
+        "default": 38
+      },
+      "08CR": {
+        "label": "3rd Min Seconds/Unit",
+        "start": "0x30003334",
+        "encoding": "int",
+        "min": 1,
+        "max": 60,
+        "default": 35
+      },
+      "08CS": {
+        "label": "4th Min Seconds/Unit",
+        "start": "0x30003336",
+        "encoding": "int",
+        "min": 1,
+        "max": 60,
+        "default": 30
+      },
+      "08CT": {
+        "label": "Decrement Unit Time Evry",
+        "start": "0x30003338",
+        "encoding": "int",
+        "min": 1,
+        "max": 60,
+        "default": 8
+      },
+      "08CU": {
+        "label": "Decrement Unit Time By",
+        "offsets": [
+          "0x3000333C",
+          "0x3000333E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 1,
+        "max": 590,
+        "default": 10
+      },
+      "08CV": {
+        "label": "Sudden Death Duration",
+        "start": "0x30003340",
+        "encoding": "int",
+        "min": 0,
+        "max": 20,
+        "default": 10
+      },
+      "08CW": {
+        "label": "Roving Powerup Threshold Units",
+        "start": "0x30003342",
+        "encoding": "int",
+        "min": 0,
+        "max": 10,
+        "default": 2
+      },
+      "08CX": {
+        "label": "Drain Unit Penality",
+        "start": "0x30003344",
+        "encoding": "int",
+        "min": 0,
+        "max": 10,
+        "default": 0
+      },
+      "08CY": {
+        "label": "Tilt Unit Penality",
+        "start": "0x30003346",
+        "encoding": "int",
+        "min": 0,
+        "max": 10,
+        "default": 3
+      },
+      "08CZ": {
+        "label": "Powerup Payola Time/Lamp",
+        "start": "0x30003348",
+        "encoding": "int",
+        "min": 4,
+        "max": 255,
+        "default": 10
+      },
+      "08DA": {
+        "label": "Powerup Payola Units/Lamp",
+        "start": "0x3000334A",
+        "encoding": "int",
+        "min": 1,
+        "max": 10,
+        "default": 1
+      },
+      "09": {
+        "label": "Vault Ballsaver Time",
+        "start": "0x30003192",
+        "encoding": "int",
+        "min": 0,
+        "max": 60,
+        "default": 5
+      },
+      "10": {
+        "label": "Loop Difficulty",
+        "start": "0x3000318C",
+        "encoding": "enum",
+        "values": [
+          "Easy",
+          "Hard"
+        ],
+        "default": 1
+      },
+      "11": {
+        "label": "Attract Mode Volume",
+        "start": "0x3000318E",
+        "encoding": "int",
+        "min": 0,
+        "max": 150,
+        "default": 0
+      },
+      "12": {
+        "label": "Fury Timer Freeze",
+        "start": "0x30003194",
+        "encoding": "int",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "13": {
+        "label": "Raid Timer Freeze",
+        "start": "0x30003196",
+        "encoding": "int",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "14": {
+        "label": "Treasure Timer Freeze",
+        "start": "0x30003198",
+        "encoding": "int",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "15": {
+        "label": "Playfield 2X Seconds",
+        "start": "0x3000319A",
+        "encoding": "int",
+        "min": 1,
+        "max": 100,
+        "default": 10
+      },
+      "16": {
+        "label": "Playfield 4X Seconds",
+        "start": "0x3000319C",
+        "encoding": "int",
+        "min": 1,
+        "max": 100,
+        "default": 12
+      },
+      "17": {
+        "label": "Playfield 6X Seconds",
+        "start": "0x3000319E",
+        "encoding": "int",
+        "min": 1,
+        "max": 100,
+        "default": 15
+      },
+      "18": {
+        "label": "Playfield 8X Seconds",
+        "start": "0x300031A0",
+        "encoding": "int",
+        "min": 1,
+        "max": 100,
+        "default": 20
+      },
+      "19": {
+        "label": "Playfield X Lamps Off",
+        "start": "0x300031A2",
+        "encoding": "enum",
+        "values": [
+          "One at a time",
+          "All at once"
+        ],
+        "default": 0
+      },
+      "20": {
+        "label": "Display Web Site",
+        "start": "0x300031A4",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "21": {
+        "label": "Slot Motor Speed",
+        "start": "0x300031A8",
+        "encoding": "int",
+        "min": 1,
+        "max": 32,
+        "default": 16
+      },
+      "22": {
+        "label": "Loud HSTD Entry",
+        "start": "0x300031A6",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "23": {
+        "label": "Units at Game Start",
+        "start": "0x3000334C",
+        "encoding": "int",
+        "min": 1,
+        "max": 10,
+        "default": 10
+      },
+      "24": {
+        "label": "Buyin Units",
+        "start": "0x3000334E",
+        "encoding": "int",
+        "min": 1,
+        "max": 10,
+        "default": 5
+      },
+      "25": {
+        "label": "L/R Ramp's for Powerup",
+        "start": "0x300031AA",
+        "encoding": "int",
+        "min": 0,
+        "max": 20,
+        "default": 1
+      },
+      "26": {
+        "label": "L/R Ramp's Unit Award",
+        "start": "0x300031AC",
+        "encoding": "int",
+        "min": 0,
+        "max": 5,
+        "default": 1
+      },
+      "27": {
+        "label": "Bigtime's Time/Lamp",
+        "offsets": [
+          "0x3000335C",
+          "0x3000335E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 20,
+        "max": 120,
+        "default": 45
+      },
+      "28": {
+        "label": "Kick Flippers After Sudden Death",
+        "start": "0x300031AE",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      }
+    },
+    "B3 Locale Adjustments": {
+      "02": {
+        "label": "Text Language",
+        "start": "0x300028A8",
+        "encoding": "enum",
+        "values": [
+          "English",
+          "French",
+          "German",
+          "Spanish",
+          "Japanese",
+          "Dutch",
+          "Portuguese",
+          "Italian"
+        ],
+        "default": 0
+      },
+      "03": {
+        "label": "Speech Language",
+        "start": "0x300028AA",
+        "encoding": "enum",
+        "values": [
+          "English"
+        ],
+        "default": 0
+      },
+      "05": {
+        "label": "Currency Symbol",
+        "start": "0x3000289C",
+        "encoding": "enum",
+        "values": [
+          "$",
+          "Tok.",
+          "Coin",
+          "F",
+          "DM",
+          "Pts",
+          "Fr.",
+          "L.",
+          "?",
+          "G",
+          "Dr.",
+          "Kr.",
+          "Yen",
+          "Bfr"
+        ],
+        "default": 0
+      },
+      "07": {
+        "label": "Currency Digits",
+        "start": "0x300028A0",
+        "encoding": "int",
+        "min": 0,
+        "max": 2,
+        "default": 2
+      }
+    },
+    "B4 Coinage Adjustments": {
+      "02A": {
+        "label": "1st Coin Chute Value",
+        "offsets": [
+          "0x300028DC",
+          "0x300028DE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 65535,
+        "suffix": " cents",
+        "default": 25
+      },
+      "02B": {
+        "label": "2nd Coin Chute Value",
+        "offsets": [
+          "0x300028E0",
+          "0x300028E2"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 65535,
+        "suffix": " cents",
+        "default": 25
+      },
+      "02C": {
+        "label": "3rd Coin Chute Value",
+        "offsets": [
+          "0x300028E4",
+          "0x300028E6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 65535,
+        "suffix": " cents",
+        "default": 25
+      },
+      "02D": {
+        "label": "4th Coin Chute Value",
+        "offsets": [
+          "0x300028E8",
+          "0x300028EA"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 65535,
+        "suffix": " cents",
+        "default": 25
+      },
+      "02E": {
+        "label": "Chute 1 Type",
+        "start": "0x300028EC",
+        "encoding": "enum",
+        "values": [
+          "Mechanical",
+          "Electronic"
+        ],
+        "default": 0
+      },
+      "02F": {
+        "label": "Chute 2 Type",
+        "start": "0x300028EE",
+        "encoding": "enum",
+        "values": [
+          "Mechanical",
+          "Electronic"
+        ],
+        "default": 0
+      },
+      "02G": {
+        "label": "Chute 3 Type",
+        "start": "0x300028F0",
+        "encoding": "enum",
+        "values": [
+          "Mechanical",
+          "Electronic"
+        ],
+        "default": 1
+      },
+      "02H": {
+        "label": "Chute 4 Type",
+        "start": "0x300028F2",
+        "encoding": "enum",
+        "values": [
+          "Mechanical",
+          "Electronic"
+        ],
+        "default": 1
+      },
+      "02I": {
+        "label": "Coin Meter Value",
+        "offsets": [
+          "0x300028F4",
+          "0x300028F6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 65535,
+        "suffix": " cents",
+        "default": 25
+      },
+      "02J": {
+        "label": "Currency Units",
+        "start": "0x300028F8",
+        "encoding": "enum",
+        "values": [
+          "Current Locale",
+          "Token",
+          "Coin"
+        ],
+        "default": 0
+      },
+      "02K": {
+        "label": "Maximum Credits",
+        "offsets": [
+          "0x300028FC",
+          "0x300028FE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 65535,
+        "default": 20
+      },
+      "02L": {
+        "label": "Enable Credit Bonuses",
+        "start": "0x30002900",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "02M": {
+        "label": "Show Credit Fractions",
+        "start": "0x30002902",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "03": {
+        "label": "Allow Buy In",
+        "start": "0x30002904",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "03A": {
+        "label": "Buy In Credits",
+        "start": "0x30002906",
+        "encoding": "int",
+        "min": 0,
+        "max": 255,
+        "default": 0
+      },
+      "03B": {
+        "label": "Max Buy In",
+        "offsets": [
+          "0x3000290C",
+          "0x3000290E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 99,
+        "default": 10
+      }
+    },
+    "B5 Password Adjustments": {
+      "01A": {
+        "label": "Hide Earnings",
+        "start": "0x3000292A",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "01B": {
+        "label": "Protect Adjustments",
+        "start": "0x3000292C",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "01C": {
+        "label": "Protect Audits",
+        "start": "0x3000292E",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      }
+    },
+    "B6 Error/Info Adjustments": {
+      "01": {
+        "label": "Switch Errors",
+        "start": "0x30002960",
+        "encoding": "enum",
+        "values": "errors",
+        "default": 1
+      },
+      "02": {
+        "label": "Switch Info Msg",
+        "start": "0x3000295E",
+        "encoding": "enum",
+        "values": "errors",
+        "default": 1
+      },
+      "03": {
+        "label": "Solenoid Errors",
+        "start": "0x30002964",
+        "encoding": "enum",
+        "values": "errors",
+        "default": 1
+      },
+      "04": {
+        "label": "Solenoid Info Msg",
+        "start": "0x30002962",
+        "encoding": "enum",
+        "values": "errors",
+        "default": 1
+      },
+      "05": {
+        "label": "Lamp Errors",
+        "start": "0x3000295C",
+        "encoding": "enum",
+        "values": "errors",
+        "default": 1
+      },
+      "06": {
+        "label": "Lamp Info Msg",
+        "start": "0x3000295A",
+        "encoding": "enum",
+        "values": "errors",
+        "default": 1
+      }
+    }
+  },
+  "audits": {
+    "A1 Collection Audits: Current": {
+      "02": {
+        "label": "Recent 1st Coin Chute",
+        "offsets": [
+          "0x30002A5C",
+          "0x30002A5E",
+          "0x30002A60",
+          "0x30002A62"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "03": {
+        "label": "Recent 2nd Coin Chute",
+        "offsets": [
+          "0x30002A64",
+          "0x30002A66",
+          "0x30002A68",
+          "0x30002A6A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "04": {
+        "label": "Recent 3rd Coin Chute",
+        "offsets": [
+          "0x30002A6C",
+          "0x30002A6E",
+          "0x30002A70",
+          "0x30002A72"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "05": {
+        "label": "Recent 4th Coin Chute",
+        "offsets": [
+          "0x30002A74",
+          "0x30002A76",
+          "0x30002A78",
+          "0x30002A7A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "07": {
+        "label": "Recent Coin Credits",
+        "offsets": [
+          "0x30002A7C",
+          "0x30002A7E",
+          "0x30002A80",
+          "0x30002A82"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "08": {
+        "label": "Recent Serv. Credits",
+        "offsets": [
+          "0x30002A84",
+          "0x30002A86",
+          "0x30002A88",
+          "0x30002A8A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "09": {
+        "label": "Recent Free Credits",
+        "offsets": [
+          "0x30002A8C",
+          "0x30002A8E",
+          "0x30002A90",
+          "0x30002A92"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "10": {
+        "label": "Recent Trnment Credits",
+        "offsets": [
+          "0x30002A94",
+          "0x30002A96",
+          "0x30002A98",
+          "0x30002A9A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "11": {
+        "label": "Recent Extra Balls",
+        "offsets": [
+          "0x30002AAC",
+          "0x30002AAE",
+          "0x30002AB0",
+          "0x30002AB2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "12": {
+        "label": "Recent Buyins",
+        "offsets": [
+          "0x30002AB4",
+          "0x30002AB6",
+          "0x30002AB8",
+          "0x30002ABA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      }
+    },
+    "A1 Collection Audits: History 1": {
+      "02": {
+        "label": "Recent 1st Coin Chute",
+        "offsets": [
+          "0x30002AEC",
+          "0x30002AEE",
+          "0x30002AF0",
+          "0x30002AF2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "03": {
+        "label": "Recent 2nd Coin Chute",
+        "offsets": [
+          "0x30002AF4",
+          "0x30002AF6",
+          "0x30002AF8",
+          "0x30002AFA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "04": {
+        "label": "Recent 3rd Coin Chute",
+        "offsets": [
+          "0x30002AFC",
+          "0x30002AFE",
+          "0x30002B00",
+          "0x30002B02"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "05": {
+        "label": "Recent 4th Coin Chute",
+        "offsets": [
+          "0x30002B04",
+          "0x30002B06",
+          "0x30002B08",
+          "0x30002B0A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "07": {
+        "label": "Recent Coin Credits",
+        "offsets": [
+          "0x30002B0C",
+          "0x30002B0E",
+          "0x30002B10",
+          "0x30002B12"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "08": {
+        "label": "Recent Serv. Credits",
+        "offsets": [
+          "0x30002B14",
+          "0x30002B16",
+          "0x30002B18",
+          "0x30002B1A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "09": {
+        "label": "Recent Free Credits",
+        "offsets": [
+          "0x30002B1C",
+          "0x30002B1E",
+          "0x30002B20",
+          "0x30002B22"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "10": {
+        "label": "Recent Trnment Credits",
+        "offsets": [
+          "0x30002B24",
+          "0x30002B26",
+          "0x30002B28",
+          "0x30002B2A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "11": {
+        "label": "Recent Extra Balls",
+        "offsets": [
+          "0x30002B3C",
+          "0x30002B3E",
+          "0x30002B40",
+          "0x30002B42"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "12": {
+        "label": "Recent Buyins",
+        "offsets": [
+          "0x30002B44",
+          "0x30002B46",
+          "0x30002B48",
+          "0x30002B4A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      }
+    },
+    "A1 Collection Audits: History 2": {
+      "02": {
+        "label": "Recent 1st Coin Chute",
+        "offsets": [
+          "0x30002B7C",
+          "0x30002B7E",
+          "0x30002B80",
+          "0x30002B82"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "03": {
+        "label": "Recent 2nd Coin Chute",
+        "offsets": [
+          "0x30002B84",
+          "0x30002B86",
+          "0x30002B88",
+          "0x30002B8A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "04": {
+        "label": "Recent 3rd Coin Chute",
+        "offsets": [
+          "0x30002B8C",
+          "0x30002B8E",
+          "0x30002B90",
+          "0x30002B92"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "05": {
+        "label": "Recent 4th Coin Chute",
+        "offsets": [
+          "0x30002B94",
+          "0x30002B96",
+          "0x30002B98",
+          "0x30002B9A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "07": {
+        "label": "Recent Coin Credits",
+        "offsets": [
+          "0x30002B9C",
+          "0x30002B9E",
+          "0x30002BA0",
+          "0x30002BA2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "08": {
+        "label": "Recent Serv. Credits",
+        "offsets": [
+          "0x30002BA4",
+          "0x30002BA6",
+          "0x30002BA8",
+          "0x30002BAA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "09": {
+        "label": "Recent Free Credits",
+        "offsets": [
+          "0x30002BAC",
+          "0x30002BAE",
+          "0x30002BB0",
+          "0x30002BB2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "10": {
+        "label": "Recent Trnment Credits",
+        "offsets": [
+          "0x30002BB4",
+          "0x30002BB6",
+          "0x30002BB8",
+          "0x30002BBA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "11": {
+        "label": "Recent Extra Balls",
+        "offsets": [
+          "0x30002BCC",
+          "0x30002BCE",
+          "0x30002BD0",
+          "0x30002BD2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "12": {
+        "label": "Recent Buyins",
+        "offsets": [
+          "0x30002BD4",
+          "0x30002BD6",
+          "0x30002BD8",
+          "0x30002BDA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      }
+    },
+    "A1 Collection Audits: History 3": {
+      "02": {
+        "label": "Recent 1st Coin Chute",
+        "offsets": [
+          "0x30002C0C",
+          "0x30002C0E",
+          "0x30002C10",
+          "0x30002C12"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "03": {
+        "label": "Recent 2nd Coin Chute",
+        "offsets": [
+          "0x30002C14",
+          "0x30002C16",
+          "0x30002C18",
+          "0x30002C1A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "04": {
+        "label": "Recent 3rd Coin Chute",
+        "offsets": [
+          "0x30002C1C",
+          "0x30002C1E",
+          "0x30002C20",
+          "0x30002C22"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "05": {
+        "label": "Recent 4th Coin Chute",
+        "offsets": [
+          "0x30002C24",
+          "0x30002C26",
+          "0x30002C28",
+          "0x30002C2A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "07": {
+        "label": "Recent Coin Credits",
+        "offsets": [
+          "0x30002C2C",
+          "0x30002C2E",
+          "0x30002C30",
+          "0x30002C32"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "08": {
+        "label": "Recent Serv. Credits",
+        "offsets": [
+          "0x30002C34",
+          "0x30002C36",
+          "0x30002C38",
+          "0x30002C3A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "09": {
+        "label": "Recent Free Credits",
+        "offsets": [
+          "0x30002C3C",
+          "0x30002C3E",
+          "0x30002C40",
+          "0x30002C42"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "10": {
+        "label": "Recent Trnment Credits",
+        "offsets": [
+          "0x30002C44",
+          "0x30002C46",
+          "0x30002C48",
+          "0x30002C4A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "11": {
+        "label": "Recent Extra Balls",
+        "offsets": [
+          "0x30002C5C",
+          "0x30002C5E",
+          "0x30002C60",
+          "0x30002C62"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "12": {
+        "label": "Recent Buyins",
+        "offsets": [
+          "0x30002C64",
+          "0x30002C66",
+          "0x30002C68",
+          "0x30002C6A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      }
+    },
+    "A2 Earnings Audits": {
+      "02": {
+        "label": "Total 1st Coin Chute",
+        "offsets": [
+          "0x300029CC",
+          "0x300029CE",
+          "0x300029D0",
+          "0x300029D2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "03": {
+        "label": "Total 2nd Coin Chute",
+        "offsets": [
+          "0x300029D4",
+          "0x300029D6",
+          "0x300029D8",
+          "0x300029DA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "04": {
+        "label": "Total 3rd Coin Chute",
+        "offsets": [
+          "0x300029DC",
+          "0x300029DE",
+          "0x300029E0",
+          "0x300029E2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "05": {
+        "label": "Total 4th Coin Chute",
+        "offsets": [
+          "0x300029E4",
+          "0x300029E6",
+          "0x300029E8",
+          "0x300029EA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "07": {
+        "label": "Total Coin Credits",
+        "offsets": [
+          "0x300029EC",
+          "0x300029EE",
+          "0x300029F0",
+          "0x300029F2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "08": {
+        "label": "Total Serv. Credits",
+        "offsets": [
+          "0x300029F4",
+          "0x300029F6",
+          "0x300029F8",
+          "0x300029FA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "09": {
+        "label": "Total Free Credits",
+        "offsets": [
+          "0x300029FC",
+          "0x300029FE",
+          "0x30002A00",
+          "0x30002A02"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "10": {
+        "label": "Total Trnment Credits",
+        "offsets": [
+          "0x30002A04",
+          "0x30002A06",
+          "0x30002A08",
+          "0x30002A0A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "11": {
+        "label": "Total Extra Balls",
+        "offsets": [
+          "0x30002A1C",
+          "0x30002A1E",
+          "0x30002A20",
+          "0x30002A22"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "12": {
+        "label": "Total Buyins",
+        "offsets": [
+          "0x30002A24",
+          "0x30002A26",
+          "0x30002A28",
+          "0x30002A2A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      }
+    },
+    "A3 Standard Audits": {
+      "01": {
+        "label": "Total Ball Time",
+        "offsets": [
+          "0x30002CEC",
+          "0x30002CEE",
+          "0x30002CF0",
+          "0x30002CF2"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "units": "seconds"
+      },
+      "02": {
+        "label": "1 Player Games",
+        "offsets": [
+          "0x30002CA4",
+          "0x30002CA6",
+          "0x30002CA8",
+          "0x30002CAA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "03": {
+        "label": "2 Player Games",
+        "offsets": [
+          "0x30002CAC",
+          "0x30002CAE",
+          "0x30002CB0",
+          "0x30002CB2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "04": {
+        "label": "3 Player Games",
+        "offsets": [
+          "0x30002CB4",
+          "0x30002CB6",
+          "0x30002CB8",
+          "0x30002CBA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "05": {
+        "label": "4 Player Games",
+        "offsets": [
+          "0x30002CBC",
+          "0x30002CBE",
+          "0x30002CC0",
+          "0x30002CC2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "06": {
+        "label": "Total Started Credits",
+        "offsets": [
+          "0x30002CC4",
+          "0x30002CC6",
+          "0x30002CC8",
+          "0x30002CCA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "07": {
+        "label": "Total Finished Credits",
+        "offsets": [
+          "0x30002CCC",
+          "0x30002CCE",
+          "0x30002CD0",
+          "0x30002CD2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "08": {
+        "label": "Replay Awards",
+        "offsets": [
+          "0x30002CF4",
+          "0x30002CF6",
+          "0x30002CF8",
+          "0x30002CFA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "09": {
+        "label": "Total Started Balls",
+        "offsets": [
+          "0x30002CDC",
+          "0x30002CDE",
+          "0x30002CE0",
+          "0x30002CE2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "10": {
+        "label": "Total Finished Balls",
+        "offsets": [
+          "0x30002CE4",
+          "0x30002CE6",
+          "0x30002CE8",
+          "0x30002CEA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "11": {
+        "label": "Match Awards",
+        "offsets": [
+          "0x30002CFC",
+          "0x30002CFE",
+          "0x30002D00",
+          "0x30002D02"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "12": {
+        "label": "Special Awards",
+        "offsets": [
+          "0x30002D0C",
+          "0x30002D0E",
+          "0x30002D10",
+          "0x30002D12"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "13": {
+        "label": "Extra Balls",
+        "offsets": [
+          "0x30002D04",
+          "0x30002D06",
+          "0x30002D08",
+          "0x30002D0A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "14": {
+        "label": "Shoot Agains",
+        "offsets": [
+          "0x30002D14",
+          "0x30002D16",
+          "0x30002D18",
+          "0x30002D1A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "15": {
+        "label": "Left Drains",
+        "offsets": [
+          "0x30002D1C",
+          "0x30002D1E",
+          "0x30002D20",
+          "0x30002D22"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "16": {
+        "label": "Right Drains",
+        "offsets": [
+          "0x30002D24",
+          "0x30002D26",
+          "0x30002D28",
+          "0x30002D2A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "17": {
+        "label": "Center Drains",
+        "offsets": [
+          "0x30002D2C",
+          "0x30002D2E",
+          "0x30002D30",
+          "0x30002D32"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "18": {
+        "label": "Tilts",
+        "offsets": [
+          "0x30002D34",
+          "0x30002D36",
+          "0x30002D38",
+          "0x30002D3A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "19": {
+        "label": "Slam Tilts",
+        "offsets": [
+          "0x30002D3C",
+          "0x30002D3E",
+          "0x30002D40",
+          "0x30002D42"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "20": {
+        "label": "HSTD Champion Awards",
+        "offsets": [
+          "0x30002D4C",
+          "0x30002D4E",
+          "0x30002D50",
+          "0x30002D52"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "21": {
+        "label": "HSTD Awards",
+        "offsets": [
+          "0x30002D44",
+          "0x30002D46",
+          "0x30002D48",
+          "0x30002D4A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "22": {
+        "label": "Buy In 1",
+        "offsets": [
+          "0x30002D54",
+          "0x30002D56",
+          "0x30002D58",
+          "0x30002D5A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "23": {
+        "label": "Buy In 2",
+        "offsets": [
+          "0x30002D5C",
+          "0x30002D5E",
+          "0x30002D60",
+          "0x30002D62"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "24": {
+        "label": "Buy In 3+",
+        "offsets": [
+          "0x30002D64",
+          "0x30002D66",
+          "0x30002D68",
+          "0x30002D6A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "25": {
+        "label": "HSTD Reset Count",
+        "offsets": [
+          "0x30002D6C",
+          "0x30002D6E",
+          "0x30002D70",
+          "0x30002D72"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "26": {
+        "label": "Total Time On",
+        "offsets": [
+          "0x30002D74",
+          "0x30002D76",
+          "0x30002D78",
+          "0x30002D7A"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "units": "seconds"
+      },
+      "27": {
+        "label": "Total Game Time",
+        "offsets": [
+          "0x30002CD4",
+          "0x30002CD6",
+          "0x30002CD8",
+          "0x30002CDA"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "units": "seconds"
+      },
+      "29": {
+        "label": "Total Burn-in Time",
+        "offsets": [
+          "0x30002D7C",
+          "0x30002D7E",
+          "0x30002D80",
+          "0x30002D82"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "units": "seconds"
+      },
+      "30": {
+        "label": "Total Tickets",
+        "offsets": [
+          "0x30002D84",
+          "0x30002D86",
+          "0x30002D88",
+          "0x30002D8A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "31": {
+        "label": "Total Tokens",
+        "offsets": [
+          "0x30002D8C",
+          "0x30002D8E",
+          "0x30002D90",
+          "0x30002D92"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      }
+    },
+    "A4 Feature Audits": {
+      "01": {
+        "label": "Powerup Payola Awards",
+        "offsets": [
+          "0x300034D0",
+          "0x300034D2",
+          "0x300034D4",
+          "0x300034D6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "02": {
+        "label": "Skill Shot's Started",
+        "offsets": [
+          "0x300034D8",
+          "0x300034DA",
+          "0x300034DC",
+          "0x300034DE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "03": {
+        "label": "Skill Shot's 1st Award",
+        "offsets": [
+          "0x300034E0",
+          "0x300034E2",
+          "0x300034E4",
+          "0x300034E6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "04": {
+        "label": "Skill Shot's 2nd Award",
+        "offsets": [
+          "0x300034E8",
+          "0x300034EA",
+          "0x300034EC",
+          "0x300034EE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "05": {
+        "label": "2Ball Fury's",
+        "offsets": [
+          "0x300034F0",
+          "0x300034F2",
+          "0x300034F4",
+          "0x300034F6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "06": {
+        "label": "3Ball Raid's",
+        "offsets": [
+          "0x300034F8",
+          "0x300034FA",
+          "0x300034FC",
+          "0x300034FE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "07": {
+        "label": "2Ball Arms Race's",
+        "offsets": [
+          "0x30003500",
+          "0x30003502",
+          "0x30003504",
+          "0x30003506"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "08": {
+        "label": "4Ball Treasure Hunt's",
+        "offsets": [
+          "0x30003508",
+          "0x3000350A",
+          "0x3000350C",
+          "0x3000350E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "09": {
+        "label": "Captive Ball",
+        "offsets": [
+          "0x30003510",
+          "0x30003512",
+          "0x30003514",
+          "0x30003516"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "10": {
+        "label": "Qualified Captive Ball",
+        "offsets": [
+          "0x30003518",
+          "0x3000351A",
+          "0x3000351C",
+          "0x3000351E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "11": {
+        "label": "Jackpots",
+        "offsets": [
+          "0x30003520",
+          "0x30003522",
+          "0x30003524",
+          "0x30003526"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "12": {
+        "label": "Super Jackpots",
+        "offsets": [
+          "0x30003528",
+          "0x3000352A",
+          "0x3000352C",
+          "0x3000352E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "13": {
+        "label": "1st Lex Mode Completed",
+        "offsets": [
+          "0x30003530",
+          "0x30003532",
+          "0x30003534",
+          "0x30003536"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "14": {
+        "label": "2nd Lex Mode Completed",
+        "offsets": [
+          "0x30003538",
+          "0x3000353A",
+          "0x3000353C",
+          "0x3000353E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "15": {
+        "label": "3rd Lex Mode Completed",
+        "offsets": [
+          "0x30003540",
+          "0x30003542",
+          "0x30003544",
+          "0x30003546"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "16": {
+        "label": "4th Lex Mode Completed",
+        "offsets": [
+          "0x30003548",
+          "0x3000354A",
+          "0x3000354C",
+          "0x3000354E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "17": {
+        "label": "5th Lex Mode Completed",
+        "offsets": [
+          "0x30003550",
+          "0x30003552",
+          "0x30003554",
+          "0x30003556"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "18": {
+        "label": "6th Lex Mode Completed",
+        "offsets": [
+          "0x30003558",
+          "0x3000355A",
+          "0x3000355C",
+          "0x3000355E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "19": {
+        "label": "7th Lex Mode Completed",
+        "offsets": [
+          "0x30003560",
+          "0x30003562",
+          "0x30003564",
+          "0x30003566"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "20": {
+        "label": "8th Lex Mode Completed",
+        "offsets": [
+          "0x30003568",
+          "0x3000356A",
+          "0x3000356C",
+          "0x3000356E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "21": {
+        "label": "9th Lex Mode Completed",
+        "offsets": [
+          "0x30003570",
+          "0x30003572",
+          "0x30003574",
+          "0x30003576"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "22": {
+        "label": "10th Lex Mode Completed",
+        "offsets": [
+          "0x30003578",
+          "0x3000357A",
+          "0x3000357C",
+          "0x3000357E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "23": {
+        "label": "Charmed Life's Lite",
+        "offsets": [
+          "0x30003580",
+          "0x30003582",
+          "0x30003584",
+          "0x30003586"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "24": {
+        "label": "Charmed Life's Awarded",
+        "offsets": [
+          "0x30003588",
+          "0x3000358A",
+          "0x3000358C",
+          "0x3000358E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "25": {
+        "label": "Enter Sudden Deaths",
+        "offsets": [
+          "0x30003590",
+          "0x30003592",
+          "0x30003594",
+          "0x30003596"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "26": {
+        "label": "Exit Sudden Deaths",
+        "offsets": [
+          "0x30003598",
+          "0x3000359A",
+          "0x3000359C",
+          "0x3000359E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "27": {
+        "label": "Left Orbits",
+        "offsets": [
+          "0x300035A0",
+          "0x300035A2",
+          "0x300035A4",
+          "0x300035A6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "28": {
+        "label": "Right Orbits",
+        "offsets": [
+          "0x300035A8",
+          "0x300035AA",
+          "0x300035AC",
+          "0x300035AE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "29": {
+        "label": "Mode Start",
+        "offsets": [
+          "0x30003360",
+          "0x30003362",
+          "0x30003364",
+          "0x30003366"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "30": {
+        "label": "Get Gun",
+        "offsets": [
+          "0x30003368",
+          "0x3000336A",
+          "0x3000336C",
+          "0x3000336E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "31": {
+        "label": "Heist Spinner",
+        "offsets": [
+          "0x30003370",
+          "0x30003372",
+          "0x30003374",
+          "0x30003376"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "32": {
+        "label": "Jackpot Jump",
+        "offsets": [
+          "0x30003378",
+          "0x3000337A",
+          "0x3000337C",
+          "0x3000337E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "33": {
+        "label": "Goods Loops",
+        "offsets": [
+          "0x30003380",
+          "0x30003382",
+          "0x30003384",
+          "0x30003386"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "34": {
+        "label": "Payoff",
+        "offsets": [
+          "0x30003388",
+          "0x3000338A",
+          "0x3000338C",
+          "0x3000338E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "35": {
+        "label": "Double Cross",
+        "offsets": [
+          "0x30003390",
+          "0x30003392",
+          "0x30003394",
+          "0x30003396"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "36": {
+        "label": "Shoot Kingpin",
+        "offsets": [
+          "0x30003398",
+          "0x3000339A",
+          "0x3000339C",
+          "0x3000339E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "37": {
+        "label": "Vault Maze Best Shot",
+        "offsets": [
+          "0x300033A0",
+          "0x300033A2",
+          "0x300033A4",
+          "0x300033A6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "38": {
+        "label": "Vault Maze Shot",
+        "offsets": [
+          "0x300033A8",
+          "0x300033AA",
+          "0x300033AC",
+          "0x300033AE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "39": {
+        "label": "Vault Found",
+        "offsets": [
+          "0x300033B0",
+          "0x300033B2",
+          "0x300033B4",
+          "0x300033B6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "40": {
+        "label": "Mball Vault",
+        "offsets": [
+          "0x300033B8",
+          "0x300033BA",
+          "0x300033BC",
+          "0x300033BE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "41": {
+        "label": "Vault Treasures",
+        "offsets": [
+          "0x300033C0",
+          "0x300033C2",
+          "0x300033C4",
+          "0x300033C6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "42": {
+        "label": "Boss Kill",
+        "offsets": [
+          "0x300033C8",
+          "0x300033CA",
+          "0x300033CC",
+          "0x300033CE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "43": {
+        "label": "Game Start",
+        "offsets": [
+          "0x300033D0",
+          "0x300033D2",
+          "0x300033D4",
+          "0x300033D6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "44": {
+        "label": "Skill Shot",
+        "offsets": [
+          "0x300033D8",
+          "0x300033DA",
+          "0x300033DC",
+          "0x300033DE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "45": {
+        "label": "Low Powermeter",
+        "offsets": [
+          "0x300033E0",
+          "0x300033E2",
+          "0x300033E4",
+          "0x300033E6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "46": {
+        "label": "Drop King 1",
+        "offsets": [
+          "0x300033E8",
+          "0x300033EA",
+          "0x300033EC",
+          "0x300033EE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "47": {
+        "label": "Drop King 2",
+        "offsets": [
+          "0x300033F0",
+          "0x300033F2",
+          "0x300033F4",
+          "0x300033F6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "48": {
+        "label": "Drop Pin 1",
+        "offsets": [
+          "0x300033F8",
+          "0x300033FA",
+          "0x300033FC",
+          "0x300033FE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "49": {
+        "label": "Drop Pin 2",
+        "offsets": [
+          "0x30003400",
+          "0x30003402",
+          "0x30003404",
+          "0x30003406"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "50": {
+        "label": "Drop Kingpin 1",
+        "offsets": [
+          "0x30003408",
+          "0x3000340A",
+          "0x3000340C",
+          "0x3000340E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "51": {
+        "label": "Drop Kingpin 2",
+        "offsets": [
+          "0x30003410",
+          "0x30003412",
+          "0x30003414",
+          "0x30003416"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "52": {
+        "label": "Lovegun Lock",
+        "offsets": [
+          "0x30003418",
+          "0x3000341A",
+          "0x3000341C",
+          "0x3000341E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "53": {
+        "label": "Mball Raid",
+        "offsets": [
+          "0x30003420",
+          "0x30003422",
+          "0x30003424",
+          "0x30003426"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "54": {
+        "label": "Mball Fury",
+        "offsets": [
+          "0x30003428",
+          "0x3000342A",
+          "0x3000342C",
+          "0x3000342E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "55": {
+        "label": "Mball Armsrace",
+        "offsets": [
+          "0x30003430",
+          "0x30003432",
+          "0x30003434",
+          "0x30003436"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "56": {
+        "label": "Captive Ball",
+        "offsets": [
+          "0x30003438",
+          "0x3000343A",
+          "0x3000343C",
+          "0x3000343E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "57": {
+        "label": "Hotel Lex",
+        "offsets": [
+          "0x30003440",
+          "0x30003442",
+          "0x30003444",
+          "0x30003446"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "58": {
+        "label": "Top Lanes",
+        "offsets": [
+          "0x30003448",
+          "0x3000344A",
+          "0x3000344C",
+          "0x3000344E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "59": {
+        "label": "Two Way Combo",
+        "offsets": [
+          "0x30003450",
+          "0x30003452",
+          "0x30003454",
+          "0x30003456"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "60": {
+        "label": "Three Way Combo",
+        "offsets": [
+          "0x30003458",
+          "0x3000345A",
+          "0x3000345C",
+          "0x3000345E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "61": {
+        "label": "Four Way Combo",
+        "offsets": [
+          "0x30003460",
+          "0x30003462",
+          "0x30003464",
+          "0x30003466"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "62": {
+        "label": "Five Way Combo",
+        "offsets": [
+          "0x30003468",
+          "0x3000346A",
+          "0x3000346C",
+          "0x3000346E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "63": {
+        "label": "One Orbit Right",
+        "offsets": [
+          "0x30003470",
+          "0x30003472",
+          "0x30003474",
+          "0x30003476"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "64": {
+        "label": "One Orbit Left",
+        "offsets": [
+          "0x30003478",
+          "0x3000347A",
+          "0x3000347C",
+          "0x3000347E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "65": {
+        "label": "Two Orbits",
+        "offsets": [
+          "0x30003480",
+          "0x30003482",
+          "0x30003484",
+          "0x30003486"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "66": {
+        "label": "Three Orbits",
+        "offsets": [
+          "0x30003488",
+          "0x3000348A",
+          "0x3000348C",
+          "0x3000348E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "67": {
+        "label": "One Ramp Left",
+        "offsets": [
+          "0x30003490",
+          "0x30003492",
+          "0x30003494",
+          "0x30003496"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "68": {
+        "label": "One Ramp Right",
+        "offsets": [
+          "0x30003498",
+          "0x3000349A",
+          "0x3000349C",
+          "0x3000349E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "69": {
+        "label": "Two Alternate Ramps",
+        "offsets": [
+          "0x300034A0",
+          "0x300034A2",
+          "0x300034A4",
+          "0x300034A6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "70": {
+        "label": "Three Alternate Ramps",
+        "offsets": [
+          "0x300034A8",
+          "0x300034AA",
+          "0x300034AC",
+          "0x300034AE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "71": {
+        "label": "Left Lex Standup",
+        "offsets": [
+          "0x300034B0",
+          "0x300034B2",
+          "0x300034B4",
+          "0x300034B6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "72": {
+        "label": "Right Lex Standup",
+        "offsets": [
+          "0x300034B8",
+          "0x300034BA",
+          "0x300034BC",
+          "0x300034BE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "73": {
+        "label": "Ramps Standup",
+        "offsets": [
+          "0x300034C0",
+          "0x300034C2",
+          "0x300034C4",
+          "0x300034C6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "74": {
+        "label": "Upper Right Standup",
+        "offsets": [
+          "0x300034C8",
+          "0x300034CA",
+          "0x300034CC",
+          "0x300034CE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      }
+    }
+  }
 }

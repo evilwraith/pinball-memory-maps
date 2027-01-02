@@ -5,11 +5,17 @@
     "CPU address = 0x30000000 + even_index * 2.",
     "Scores stored as score/10 (scale: 10). Verified against NVRAM data with real scores.",
     "Includes Flyby King and Loopsters one-byte mode records.",
-    "Redemption build stores Flyby King and Loopsters at the later redemption table offsets."
+    "Redemption build stores Flyby King and Loopsters at the later redemption table offsets.",
+    "Live game state is in RAM. Its addresses have the two bytes of each 16-bit word swapped, which",
+    "is how PinMAME stores 68000 RAM: CPU address 0x5FC0F is written here as 0x5FC0E.",
+    "The program keeps three copies of every setting, audit and high score and reads by majority: a",
+    "write to one copy only is undone. No checksum.",
+    "Settings and audits are from the tables of the ROM's service menu. Game state was read in played",
+    "games in PinMAME (2027-01-02)."
   ],
-  "_fileformat": 0.8,
+  "_fileformat": 0.9,
   "_metadata": {
-    "version": 2,
+    "version": 3,
     "copyright": [
       "Copyright (C) 2026 by Tom Collins <tom@scorbit.io>",
       "Copyright (C) 2026 by Andre Santana <herrmirto@proton.me>"
@@ -18,7 +24,158 @@
     "platform": "capcom",
     "roms": [
       "abv106r"
-    ]
+    ],
+    "validation": {
+      "mirror": [
+        {
+          "label": "Settings, audits and high scores",
+          "start": "0x30000000",
+          "length": "0xA56",
+          "offsets": [
+            "0x0",
+            "0xA56",
+            "0x14AC"
+          ]
+        }
+      ]
+    },
+    "values": {
+      "no_yes": [
+        "NO",
+        "YES"
+      ],
+      "errors": [
+        "DISABLE ALL",
+        "REPORT ALL",
+        "DISABLE MOMENTARIES"
+      ]
+    }
+  },
+  "game_state": {
+    "scores": [
+      {
+        "label": "Player 1",
+        "offsets": [
+          "0x0005FAC5",
+          "0x0005FAC4",
+          "0x0005FAC7",
+          "0x0005FAC6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "scale": 10
+      },
+      {
+        "label": "Player 2",
+        "offsets": [
+          "0x0005FB09",
+          "0x0005FB08",
+          "0x0005FB0B",
+          "0x0005FB0A"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "scale": 10
+      },
+      {
+        "label": "Player 3",
+        "offsets": [
+          "0x0005FB4D",
+          "0x0005FB4C",
+          "0x0005FB4F",
+          "0x0005FB4E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "scale": 10
+      },
+      {
+        "label": "Player 4",
+        "offsets": [
+          "0x0005FB91",
+          "0x0005FB90",
+          "0x0005FB93",
+          "0x0005FB92"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "scale": 10
+      }
+    ],
+    "credits": {
+      "label": "Credits",
+      "start": "0x30000010",
+      "encoding": "int"
+    },
+    "max_credits": {
+      "label": "Max Credits",
+      "start": "0x300002C8",
+      "encoding": "int",
+      "min": 1,
+      "max": 99,
+      "default": 20
+    },
+    "free_play": {
+      "label": "Free Play",
+      "start": "0x300002BE",
+      "encoding": "bool"
+    },
+    "ball_count": {
+      "label": "Ball Count",
+      "start": "0x30000296",
+      "encoding": "int"
+    },
+    "current_player": {
+      "label": "Current Player",
+      "start": "0x0005FC0C",
+      "encoding": "int",
+      "offset": 1
+    },
+    "current_ball": {
+      "label": "Current Ball",
+      "start": "0x0005FC0E",
+      "encoding": "int",
+      "offset": 1
+    },
+    "player_count": {
+      "label": "Player Count",
+      "start": "0x0005FC10",
+      "encoding": "int"
+    },
+    "tilted": {
+      "label": "Tilted",
+      "start": "0x0005FC16",
+      "encoding": "bool",
+      "mask": "0x02"
+    },
+    "game_over": {
+      "label": "Game Over",
+      "start": "0x0000389C",
+      "encoding": "bool",
+      "invert": true,
+      "_notes": "the playfield's power: on from the start of a game to its end"
+    },
+    "volume": {
+      "label": "Volume",
+      "start": "0x300009DA",
+      "encoding": "int",
+      "min": 0,
+      "max": 40,
+      "default": 8,
+      "_notes": "read at power-up; the coin door buttons change it at once"
+    },
+    "replay": {
+      "label": "Replay Score",
+      "offsets": [
+        "0x300001E8",
+        "0x300001EA",
+        "0x300001EC",
+        "0x300001EE"
+      ],
+      "encoding": "int",
+      "endian": "big",
+      "scale": 10
+    }
   },
   "high_scores": [
     {
@@ -333,5 +490,2095 @@
         "length": 1
       }
     }
-  ]
+  ],
+  "adjustments": {
+    "B1 Standard Adjustments": {
+      "01": {
+        "label": "Balls Per Game",
+        "start": "0x30000296",
+        "encoding": "int",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      },
+      "02": {
+        "label": "Tilt Warnings",
+        "start": "0x30000298",
+        "encoding": "int",
+        "min": 0,
+        "max": 10,
+        "default": 2
+      },
+      "03": {
+        "label": "Attract Mode Sounds",
+        "start": "0x3000029A",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "04": {
+        "label": "Allow Replay",
+        "start": "0x300001DC",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "04A": {
+        "label": "Replay Percent",
+        "start": "0x300001DE",
+        "encoding": "int",
+        "min": 1,
+        "max": 99,
+        "default": 20
+      },
+      "04B": {
+        "label": "Replay Start Score",
+        "offsets": [
+          "0x300001E0",
+          "0x300001E2",
+          "0x300001E4",
+          "0x300001E6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4294967295,
+        "default": 5000000,
+        "scale": 10
+      },
+      "04D": {
+        "label": "Allow Replay Bump",
+        "start": "0x300001FE",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "04E": {
+        "label": "Replay Indicator",
+        "start": "0x300002C2",
+        "encoding": "enum",
+        "values": [
+          "OFF",
+          "ON"
+        ],
+        "default": 0
+      },
+      "04F": {
+        "label": "Replay Award",
+        "start": "0x300001DA",
+        "encoding": "enum",
+        "values": [
+          "CREDIT",
+          "EXTRA BALL",
+          "POINTS"
+        ],
+        "default": 0
+      },
+      "04G": {
+        "label": "Coin Door Replay",
+        "start": "0x300002D4",
+        "encoding": "enum",
+        "values": [
+          "OFF",
+          "ON"
+        ],
+        "default": 1
+      },
+      "05": {
+        "label": "Allow HSTD",
+        "start": "0x3000029C",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "05A": {
+        "label": "HSTD First Score",
+        "offsets": [
+          "0x300002A0",
+          "0x300002A2",
+          "0x300002A4",
+          "0x300002A6"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4294967295,
+        "default": 50000000,
+        "scale": 10
+      },
+      "05B": {
+        "label": "HSTD Last Score",
+        "offsets": [
+          "0x300002A8",
+          "0x300002AA",
+          "0x300002AC",
+          "0x300002AE"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4294967295,
+        "default": 15000000,
+        "scale": 10
+      },
+      "05C": {
+        "label": "Credits for Grand Champ",
+        "start": "0x300002B0",
+        "encoding": "int",
+        "min": 0,
+        "max": 99,
+        "default": 3
+      },
+      "05D": {
+        "label": "Credits for #1-4 Scores",
+        "start": "0x300002B2",
+        "encoding": "int",
+        "min": 0,
+        "max": 99,
+        "default": 1
+      },
+      "06": {
+        "label": "Match Percent",
+        "start": "0x300002B4",
+        "encoding": "int",
+        "min": 0,
+        "max": 95,
+        "default": 8
+      },
+      "07": {
+        "label": "Special Award",
+        "start": "0x30000200",
+        "encoding": "enum",
+        "values": [
+          "CREDIT",
+          "EXTRA BALL",
+          "POINTS"
+        ],
+        "default": 0
+      },
+      "08": {
+        "label": "Extra Ball Award",
+        "start": "0x30000202",
+        "encoding": "enum",
+        "values": [
+          "?",
+          "EXTRA BALL",
+          "POINTS"
+        ],
+        "min": 1,
+        "max": 2,
+        "default": 1
+      },
+      "09": {
+        "label": "Set Game Location",
+        "offsets": [
+          "0x300002B6",
+          "0x300002B8"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 65535,
+        "default": 0
+      },
+      "10": {
+        "label": "Set Machine ID",
+        "offsets": [
+          "0x300002BA",
+          "0x300002BC"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 65535,
+        "default": 0
+      },
+      "11": {
+        "label": "Free Play",
+        "start": "0x300002BE",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "12": {
+        "label": "Play Mode",
+        "start": "0x300002C0",
+        "encoding": "enum",
+        "values": [
+          "NORMAL",
+          "TOURNAMENT - XBALL ON",
+          "TOURNAMENT - XBALL OFF"
+        ],
+        "default": 0
+      },
+      "13": {
+        "label": "Sol. Voltage Percent",
+        "start": "0x300009DC",
+        "encoding": "int",
+        "min": 0,
+        "max": 90,
+        "default": 10
+      },
+      "15": {
+        "label": "Flipper Strength",
+        "start": "0x300007D4",
+        "encoding": "int",
+        "min": 2,
+        "max": 16,
+        "default": 12
+      },
+      "16": {
+        "label": "Ticket Dispenser",
+        "start": "0x300007E6",
+        "encoding": "enum",
+        "values": [
+          "NONE",
+          "STANDARD TICKET"
+        ],
+        "default": 0
+      },
+      "16A": {
+        "label": "Tickets / Credit",
+        "start": "0x300007E8",
+        "encoding": "int",
+        "min": 0,
+        "max": 99,
+        "default": 0
+      },
+      "17": {
+        "label": "Token Dispenser",
+        "start": "0x300007EA",
+        "encoding": "enum",
+        "values": [
+          "NONE",
+          "BALLYWULFF DISPENSER",
+          "COIN CONTROLS DISPENSER",
+          "COIN C. HOPPER, RED",
+          "C.C.HOPPER, PURPLE,GRN",
+          "C.C.HOP. GRY,BLK,BRN,BLU",
+          "C.C.HOPPER ITALY"
+        ],
+        "default": 0
+      },
+      "17A": {
+        "label": "Tokens / Credit",
+        "start": "0x300007EC",
+        "encoding": "int",
+        "min": 0,
+        "max": 99,
+        "default": 0
+      },
+      "17B": {
+        "label": "Dispense 1 at A Time",
+        "start": "0x300007EE",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      }
+    },
+    "B2 Game Adjustments": {
+      "_notes": [
+        "Entry 01 (Game Difficulty) is not here: choosing it in the menu sets other entries of this list,",
+        "its own value does nothing."
+      ],
+      "02": {
+        "label": "Ball Saver Time",
+        "start": "0x3000032C",
+        "encoding": "int",
+        "min": 0,
+        "max": 15,
+        "default": 7
+      },
+      "03": {
+        "label": "Credits for Flyby Table",
+        "start": "0x300002E6",
+        "encoding": "int",
+        "min": 0,
+        "max": 99,
+        "default": 1
+      },
+      "04": {
+        "label": "L. Ramp Relaxes Down",
+        "start": "0x3000032E",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      }
+    },
+    "B3 Locale Adjustments": {
+      "_notes": [
+        "Entry 01 (Country) is not here: choosing it in the menu sets the language and the coinage. Entry",
+        "03 has one value."
+      ],
+      "02": {
+        "label": "Text Language",
+        "start": "0x300003F2",
+        "encoding": "enum",
+        "values": [
+          "ENGLISH",
+          "FRENCH",
+          "GERMAN",
+          "SPANISH",
+          "ITALIAN",
+          "DUTCH",
+          "PORTUGUESE"
+        ],
+        "default": 0
+      }
+    },
+    "B4 Coinage Adjustments": {
+      "_notes": [
+        "Entries 01 (Configure Coinage To) and 02 (Coin Door Type) are not here: choosing them in the",
+        "menu sets the entries below and the pricing."
+      ],
+      "02A": {
+        "label": "1st Coin Chute Units",
+        "offsets": [
+          "0x30000400",
+          "0x30000402"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 65535,
+        "default": 1
+      },
+      "02B": {
+        "label": "2nd Coin Chute Units",
+        "offsets": [
+          "0x30000404",
+          "0x30000406"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 65535,
+        "default": 1
+      },
+      "02C": {
+        "label": "3rd Coin Chute Units",
+        "offsets": [
+          "0x30000408",
+          "0x3000040A"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 65535,
+        "default": 1
+      },
+      "02D": {
+        "label": "4th Coin Chute Units",
+        "offsets": [
+          "0x3000040C",
+          "0x3000040E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 65535,
+        "default": 1
+      },
+      "02E": {
+        "label": "Chute 1 Type",
+        "start": "0x30000414",
+        "encoding": "enum",
+        "values": [
+          "MECHANICAL",
+          "ELECTRONIC"
+        ],
+        "default": 0
+      },
+      "02F": {
+        "label": "Chute 2 Type",
+        "start": "0x30000416",
+        "encoding": "enum",
+        "values": [
+          "MECHANICAL",
+          "ELECTRONIC"
+        ],
+        "default": 0
+      },
+      "02G": {
+        "label": "Chute 3 Type",
+        "start": "0x30000418",
+        "encoding": "enum",
+        "values": [
+          "MECHANICAL",
+          "ELECTRONIC"
+        ],
+        "default": 0
+      },
+      "02H": {
+        "label": "Chute 4 Type",
+        "start": "0x3000041A",
+        "encoding": "enum",
+        "values": [
+          "MECHANICAL",
+          "ELECTRONIC"
+        ],
+        "default": 0
+      },
+      "02I": {
+        "label": "Coin Meter Units",
+        "offsets": [
+          "0x3000041C",
+          "0x3000041E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 65535,
+        "default": 1
+      },
+      "03": {
+        "label": "Coin Value",
+        "offsets": [
+          "0x30000424",
+          "0x30000426",
+          "0x30000428",
+          "0x3000042A"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4000000,
+        "default": 25,
+        "suffix": " cents"
+      },
+      "04": {
+        "label": "Show Credit Fractions",
+        "start": "0x300002C4",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "05": {
+        "label": "Allow Buy In",
+        "start": "0x300002CA",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "05A": {
+        "label": "Buy In Credits",
+        "start": "0x300002CC",
+        "encoding": "int",
+        "min": 0,
+        "max": 99,
+        "default": 1
+      },
+      "05B": {
+        "label": "Max Buy In",
+        "start": "0x300002D2",
+        "encoding": "int",
+        "min": 0,
+        "max": 99,
+        "default": 10
+      },
+      "06": {
+        "label": "Maximum Credits",
+        "start": "0x300002C8",
+        "encoding": "int",
+        "min": 1,
+        "max": 99,
+        "default": 20
+      },
+      "07": {
+        "label": "Enable Credit Bonuses",
+        "start": "0x3000042C",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      }
+    },
+    "B5 Password Adjustments": {
+      "_notes": [
+        "Entry 01 (Password) is not here: turning it on asks for a password."
+      ],
+      "01A": {
+        "label": "Hide Earnings",
+        "start": "0x3000042E",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "01B": {
+        "label": "Protect Adjustments",
+        "start": "0x30000430",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "01C": {
+        "label": "Protect Audits",
+        "start": "0x30000432",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      }
+    },
+    "B6 Error/Info Adjustments": {
+      "01": {
+        "label": "Switch Errors",
+        "start": "0x3000046E",
+        "encoding": "enum",
+        "values": "errors",
+        "default": 1
+      },
+      "02": {
+        "label": "Switch Info Msg",
+        "start": "0x3000046A",
+        "encoding": "enum",
+        "values": "errors",
+        "default": 1
+      },
+      "03": {
+        "label": "Solenoid Errors",
+        "start": "0x30000476",
+        "encoding": "enum",
+        "values": "errors",
+        "default": 1
+      },
+      "04": {
+        "label": "Solenoid Info Msg",
+        "start": "0x30000472",
+        "encoding": "enum",
+        "values": "errors",
+        "default": 1
+      },
+      "05": {
+        "label": "Lamp Errors",
+        "start": "0x30000466",
+        "encoding": "enum",
+        "values": "errors",
+        "default": 1
+      },
+      "06": {
+        "label": "Lamp Info Msg",
+        "start": "0x30000462",
+        "encoding": "enum",
+        "values": "errors",
+        "default": 1
+      }
+    },
+    "F1 Redemption Adjustments": {
+      "01": {
+        "label": "Redemption Mode",
+        "start": "0x30000204",
+        "encoding": "enum",
+        "values": [
+          "OFF",
+          "ON"
+        ],
+        "default": 0
+      },
+      "01A": {
+        "label": "Score 1",
+        "offsets": [
+          "0x30000206",
+          "0x30000208",
+          "0x3000020A",
+          "0x3000020C"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4294967295,
+        "default": 5000000,
+        "scale": 10
+      },
+      "01B": {
+        "label": "Payout 1",
+        "start": "0x30000230",
+        "encoding": "int",
+        "min": 0,
+        "max": 100,
+        "default": 1
+      },
+      "01C": {
+        "label": "Mechanism 1",
+        "start": "0x30000242",
+        "encoding": "enum",
+        "values": [
+          "TOKEN",
+          "TICKET",
+          "CREDIT",
+          "EX.BALL"
+        ],
+        "default": 0
+      },
+      "01D": {
+        "label": "Percentage 1",
+        "start": "0x30000254",
+        "encoding": "int",
+        "min": 1,
+        "max": 99,
+        "default": 40
+      },
+      "01E": {
+        "label": "Score 2",
+        "offsets": [
+          "0x3000020E",
+          "0x30000210",
+          "0x30000212",
+          "0x30000214"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4294967295,
+        "default": 10000000,
+        "scale": 10
+      },
+      "01F": {
+        "label": "Payout 2",
+        "start": "0x30000234",
+        "encoding": "int",
+        "min": 0,
+        "max": 100,
+        "default": 3
+      },
+      "01G": {
+        "label": "Mechanism 2",
+        "start": "0x30000244",
+        "encoding": "enum",
+        "values": [
+          "TOKEN",
+          "TICKET",
+          "CREDIT",
+          "EX.BALL"
+        ],
+        "default": 0
+      },
+      "01H": {
+        "label": "Percentage 2",
+        "start": "0x30000256",
+        "encoding": "int",
+        "min": 1,
+        "max": 99,
+        "default": 20
+      },
+      "01I": {
+        "label": "Score 3",
+        "offsets": [
+          "0x30000216",
+          "0x30000218",
+          "0x3000021A",
+          "0x3000021C"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4294967295,
+        "default": 20000000,
+        "scale": 10
+      },
+      "01J": {
+        "label": "Payout 3",
+        "start": "0x30000238",
+        "encoding": "int",
+        "min": 0,
+        "max": 100,
+        "default": 6
+      },
+      "01K": {
+        "label": "Mechanism 3",
+        "start": "0x30000246",
+        "encoding": "enum",
+        "values": [
+          "TOKEN",
+          "TICKET",
+          "CREDIT",
+          "EX.BALL"
+        ],
+        "default": 0
+      },
+      "01L": {
+        "label": "Percentage 3",
+        "start": "0x30000258",
+        "encoding": "int",
+        "min": 1,
+        "max": 99,
+        "default": 10
+      },
+      "01M": {
+        "label": "Score 4",
+        "offsets": [
+          "0x3000021E",
+          "0x30000220",
+          "0x30000222",
+          "0x30000224"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4294967295,
+        "default": 30000000,
+        "scale": 10
+      },
+      "01N": {
+        "label": "Payout 4",
+        "start": "0x3000023C",
+        "encoding": "int",
+        "min": 0,
+        "max": 100,
+        "default": 10
+      },
+      "01O": {
+        "label": "Mechanism 4",
+        "start": "0x30000248",
+        "encoding": "enum",
+        "values": [
+          "TOKEN",
+          "TICKET",
+          "CREDIT",
+          "EX.BALL"
+        ],
+        "default": 0
+      },
+      "01P": {
+        "label": "Percentage 4",
+        "start": "0x3000025A",
+        "encoding": "int",
+        "min": 1,
+        "max": 99,
+        "default": 5
+      },
+      "01Q": {
+        "label": "Score 5",
+        "offsets": [
+          "0x30000226",
+          "0x30000228",
+          "0x3000022A",
+          "0x3000022C"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 0,
+        "max": 4294967295,
+        "default": 40000000,
+        "scale": 10
+      },
+      "01R": {
+        "label": "Payout 5",
+        "start": "0x30000240",
+        "encoding": "int",
+        "min": 0,
+        "max": 100,
+        "default": 1
+      },
+      "01S": {
+        "label": "Mechanism 5",
+        "start": "0x3000024A",
+        "encoding": "enum",
+        "values": [
+          "TOKEN",
+          "TICKET",
+          "CREDIT",
+          "EX.BALL"
+        ],
+        "default": 1
+      },
+      "01T": {
+        "label": "Percentage 5",
+        "start": "0x3000025C",
+        "encoding": "int",
+        "min": 1,
+        "max": 99,
+        "default": 1
+      },
+      "01U": {
+        "label": "Timer",
+        "offsets": [
+          "0x3000024C",
+          "0x3000024E"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 10,
+        "max": 300,
+        "default": 200
+      },
+      "01V": {
+        "label": "Timer Milisec",
+        "offsets": [
+          "0x30000250",
+          "0x30000252"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "min": 500,
+        "max": 2000,
+        "default": 1000
+      }
+    }
+  },
+  "audits": {
+    "A1 Collection Audits: Current": {
+      "02": {
+        "label": "Recent 1st Coin Chute",
+        "offsets": [
+          "0x300004CA",
+          "0x300004CC",
+          "0x300004CE",
+          "0x300004D0"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "03": {
+        "label": "Recent 2nd Coin Chute",
+        "offsets": [
+          "0x300004D2",
+          "0x300004D4",
+          "0x300004D6",
+          "0x300004D8"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "04": {
+        "label": "Recent 3rd Coin Chute",
+        "offsets": [
+          "0x300004DA",
+          "0x300004DC",
+          "0x300004DE",
+          "0x300004E0"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "05": {
+        "label": "Recent 4th Coin Chute",
+        "offsets": [
+          "0x300004E2",
+          "0x300004E4",
+          "0x300004E6",
+          "0x300004E8"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "07": {
+        "label": "Recent Coin Credits",
+        "offsets": [
+          "0x300004EA",
+          "0x300004EC",
+          "0x300004EE",
+          "0x300004F0"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "08": {
+        "label": "Recent Serv. Credits",
+        "offsets": [
+          "0x300004F2",
+          "0x300004F4",
+          "0x300004F6",
+          "0x300004F8"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "09": {
+        "label": "Recent Free Credits",
+        "offsets": [
+          "0x300004FA",
+          "0x300004FC",
+          "0x300004FE",
+          "0x30000500"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "10": {
+        "label": "Recent Trnment Credits",
+        "offsets": [
+          "0x30000502",
+          "0x30000504",
+          "0x30000506",
+          "0x30000508"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      }
+    },
+    "A1 Collection Audits: History 1": {
+      "02": {
+        "label": "Recent 1st Coin Chute",
+        "offsets": [
+          "0x3000053A",
+          "0x3000053C",
+          "0x3000053E",
+          "0x30000540"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "03": {
+        "label": "Recent 2nd Coin Chute",
+        "offsets": [
+          "0x30000552",
+          "0x30000554",
+          "0x30000556",
+          "0x30000558"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "04": {
+        "label": "Recent 3rd Coin Chute",
+        "offsets": [
+          "0x3000056A",
+          "0x3000056C",
+          "0x3000056E",
+          "0x30000570"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "05": {
+        "label": "Recent 4th Coin Chute",
+        "offsets": [
+          "0x30000582",
+          "0x30000584",
+          "0x30000586",
+          "0x30000588"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "07": {
+        "label": "Recent Coin Credits",
+        "offsets": [
+          "0x300005B2",
+          "0x300005B4",
+          "0x300005B6",
+          "0x300005B8"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "08": {
+        "label": "Recent Serv. Credits",
+        "offsets": [
+          "0x300005CA",
+          "0x300005CC",
+          "0x300005CE",
+          "0x300005D0"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "09": {
+        "label": "Recent Free Credits",
+        "offsets": [
+          "0x300005E2",
+          "0x300005E4",
+          "0x300005E6",
+          "0x300005E8"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "10": {
+        "label": "Recent Trnment Credits",
+        "offsets": [
+          "0x300005FA",
+          "0x300005FC",
+          "0x300005FE",
+          "0x30000600"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      }
+    },
+    "A1 Collection Audits: History 2": {
+      "02": {
+        "label": "Recent 1st Coin Chute",
+        "offsets": [
+          "0x30000542",
+          "0x30000544",
+          "0x30000546",
+          "0x30000548"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "03": {
+        "label": "Recent 2nd Coin Chute",
+        "offsets": [
+          "0x3000055A",
+          "0x3000055C",
+          "0x3000055E",
+          "0x30000560"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "04": {
+        "label": "Recent 3rd Coin Chute",
+        "offsets": [
+          "0x30000572",
+          "0x30000574",
+          "0x30000576",
+          "0x30000578"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "05": {
+        "label": "Recent 4th Coin Chute",
+        "offsets": [
+          "0x3000058A",
+          "0x3000058C",
+          "0x3000058E",
+          "0x30000590"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "07": {
+        "label": "Recent Coin Credits",
+        "offsets": [
+          "0x300005BA",
+          "0x300005BC",
+          "0x300005BE",
+          "0x300005C0"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "08": {
+        "label": "Recent Serv. Credits",
+        "offsets": [
+          "0x300005D2",
+          "0x300005D4",
+          "0x300005D6",
+          "0x300005D8"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "09": {
+        "label": "Recent Free Credits",
+        "offsets": [
+          "0x300005EA",
+          "0x300005EC",
+          "0x300005EE",
+          "0x300005F0"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "10": {
+        "label": "Recent Trnment Credits",
+        "offsets": [
+          "0x30000602",
+          "0x30000604",
+          "0x30000606",
+          "0x30000608"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      }
+    },
+    "A1 Collection Audits: History 3": {
+      "02": {
+        "label": "Recent 1st Coin Chute",
+        "offsets": [
+          "0x3000054A",
+          "0x3000054C",
+          "0x3000054E",
+          "0x30000550"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "03": {
+        "label": "Recent 2nd Coin Chute",
+        "offsets": [
+          "0x30000562",
+          "0x30000564",
+          "0x30000566",
+          "0x30000568"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "04": {
+        "label": "Recent 3rd Coin Chute",
+        "offsets": [
+          "0x3000057A",
+          "0x3000057C",
+          "0x3000057E",
+          "0x30000580"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "05": {
+        "label": "Recent 4th Coin Chute",
+        "offsets": [
+          "0x30000592",
+          "0x30000594",
+          "0x30000596",
+          "0x30000598"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "07": {
+        "label": "Recent Coin Credits",
+        "offsets": [
+          "0x300005C2",
+          "0x300005C4",
+          "0x300005C6",
+          "0x300005C8"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "08": {
+        "label": "Recent Serv. Credits",
+        "offsets": [
+          "0x300005DA",
+          "0x300005DC",
+          "0x300005DE",
+          "0x300005E0"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "09": {
+        "label": "Recent Free Credits",
+        "offsets": [
+          "0x300005F2",
+          "0x300005F4",
+          "0x300005F6",
+          "0x300005F8"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "10": {
+        "label": "Recent Trnment Credits",
+        "offsets": [
+          "0x3000060A",
+          "0x3000060C",
+          "0x3000060E",
+          "0x30000610"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      }
+    },
+    "A2 Earnings Audits": {
+      "02": {
+        "label": "Total 1st Coin Chute",
+        "offsets": [
+          "0x300006B2",
+          "0x300006B4",
+          "0x300006B6",
+          "0x300006B8"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "03": {
+        "label": "Total 2nd Coin Chute",
+        "offsets": [
+          "0x300006BA",
+          "0x300006BC",
+          "0x300006BE",
+          "0x300006C0"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "04": {
+        "label": "Total 3rd Coin Chute",
+        "offsets": [
+          "0x300006C2",
+          "0x300006C4",
+          "0x300006C6",
+          "0x300006C8"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "05": {
+        "label": "Total 4th Coin Chute",
+        "offsets": [
+          "0x300006CA",
+          "0x300006CC",
+          "0x300006CE",
+          "0x300006D0"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "07": {
+        "label": "Total Coin Credits",
+        "offsets": [
+          "0x300006D2",
+          "0x300006D4",
+          "0x300006D6",
+          "0x300006D8"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "08": {
+        "label": "Total Serv. Credits",
+        "offsets": [
+          "0x300006DA",
+          "0x300006DC",
+          "0x300006DE",
+          "0x300006E0"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "09": {
+        "label": "Total Free Credits",
+        "offsets": [
+          "0x300006E2",
+          "0x300006E4",
+          "0x300006E6",
+          "0x300006E8"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "10": {
+        "label": "Total Trnment Credits",
+        "offsets": [
+          "0x300006EA",
+          "0x300006EC",
+          "0x300006EE",
+          "0x300006F0"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      }
+    },
+    "A3 Standard Audits": {
+      "01": {
+        "label": "Average Ball Time",
+        "offsets": [
+          "0x300006FA",
+          "0x300006FC",
+          "0x300006FE",
+          "0x30000700"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "suffix": " ms"
+      },
+      "02": {
+        "label": "1 Player Games",
+        "offsets": [
+          "0x30000702",
+          "0x30000704",
+          "0x30000706",
+          "0x30000708"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "03": {
+        "label": "2 Player Games",
+        "offsets": [
+          "0x3000070A",
+          "0x3000070C",
+          "0x3000070E",
+          "0x30000710"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "04": {
+        "label": "3 Player Games",
+        "offsets": [
+          "0x30000712",
+          "0x30000714",
+          "0x30000716",
+          "0x30000718"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "05": {
+        "label": "4 Player Games",
+        "offsets": [
+          "0x3000071A",
+          "0x3000071C",
+          "0x3000071E",
+          "0x30000720"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "06": {
+        "label": "Total Started Credits",
+        "offsets": [
+          "0x30000722",
+          "0x30000724",
+          "0x30000726",
+          "0x30000728"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "07": {
+        "label": "Total Finished Credits",
+        "offsets": [
+          "0x3000072A",
+          "0x3000072C",
+          "0x3000072E",
+          "0x30000730"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "08": {
+        "label": "Replay Awards",
+        "offsets": [
+          "0x30000742",
+          "0x30000744",
+          "0x30000746",
+          "0x30000748"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "09": {
+        "label": "Total Started Balls",
+        "offsets": [
+          "0x30000732",
+          "0x30000734",
+          "0x30000736",
+          "0x30000738"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "10": {
+        "label": "Total Finished Balls",
+        "offsets": [
+          "0x3000073A",
+          "0x3000073C",
+          "0x3000073E",
+          "0x30000740"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "11": {
+        "label": "Match Awards",
+        "offsets": [
+          "0x3000074A",
+          "0x3000074C",
+          "0x3000074E",
+          "0x30000750"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "12": {
+        "label": "Extra Balls",
+        "offsets": [
+          "0x30000752",
+          "0x30000754",
+          "0x30000756",
+          "0x30000758"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "13": {
+        "label": "Left Drains",
+        "offsets": [
+          "0x3000075A",
+          "0x3000075C",
+          "0x3000075E",
+          "0x30000760"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "14": {
+        "label": "Right Drains",
+        "offsets": [
+          "0x30000762",
+          "0x30000764",
+          "0x30000766",
+          "0x30000768"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "15": {
+        "label": "Center Drains",
+        "offsets": [
+          "0x3000076A",
+          "0x3000076C",
+          "0x3000076E",
+          "0x30000770"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "16": {
+        "label": "Tilts",
+        "offsets": [
+          "0x30000772",
+          "0x30000774",
+          "0x30000776",
+          "0x30000778"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "17": {
+        "label": "Slam Tilts",
+        "offsets": [
+          "0x3000077A",
+          "0x3000077C",
+          "0x3000077E",
+          "0x30000780"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "18": {
+        "label": "HSTD Credits",
+        "offsets": [
+          "0x30000782",
+          "0x30000784",
+          "0x30000786",
+          "0x30000788"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "19": {
+        "label": "Buy In 1",
+        "offsets": [
+          "0x3000078A",
+          "0x3000078C",
+          "0x3000078E",
+          "0x30000790"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "20": {
+        "label": "Buy In 2",
+        "offsets": [
+          "0x30000792",
+          "0x30000794",
+          "0x30000796",
+          "0x30000798"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "21": {
+        "label": "Buy In 3+",
+        "offsets": [
+          "0x3000079A",
+          "0x3000079C",
+          "0x3000079E",
+          "0x300007A0"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "22": {
+        "label": "HSTD Reset Count",
+        "offsets": [
+          "0x300007A2",
+          "0x300007A4",
+          "0x300007A6",
+          "0x300007A8"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "23": {
+        "label": "Total Time On",
+        "offsets": [
+          "0x300007AA",
+          "0x300007AC",
+          "0x300007AE",
+          "0x300007B0"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "units": "seconds"
+      },
+      "24": {
+        "label": "Total Game Time",
+        "offsets": [
+          "0x300007B2",
+          "0x300007B4",
+          "0x300007B6",
+          "0x300007B8"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "units": "seconds"
+      },
+      "26": {
+        "label": "Total Burn-in Time",
+        "offsets": [
+          "0x300007BA",
+          "0x300007BC",
+          "0x300007BE",
+          "0x300007C0"
+        ],
+        "encoding": "int",
+        "endian": "big",
+        "units": "seconds"
+      },
+      "27": {
+        "label": "Total Tickets",
+        "offsets": [
+          "0x300007D6",
+          "0x300007D8",
+          "0x300007DA",
+          "0x300007DC"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "28": {
+        "label": "Total Tokens",
+        "offsets": [
+          "0x300007DE",
+          "0x300007E0",
+          "0x300007E2",
+          "0x300007E4"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      }
+    },
+    "A4 Feature Audits": {
+      "01": {
+        "label": "Plane Refueling",
+        "offsets": [
+          "0x30000334",
+          "0x30000336"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "02": {
+        "label": "Targetting Mode",
+        "offsets": [
+          "0x30000330",
+          "0x30000332"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "03": {
+        "label": "Upgrade Spinner",
+        "offsets": [
+          "0x30000338",
+          "0x3000033A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "04": {
+        "label": "Completed Stunts",
+        "offsets": [
+          "0x3000033C",
+          "0x3000033E",
+          "0x30000340",
+          "0x30000342"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "05": {
+        "label": "Night Vision",
+        "offsets": [
+          "0x30000344",
+          "0x30000346"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "06": {
+        "label": "Blue Angels",
+        "offsets": [
+          "0x30000348",
+          "0x3000034A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "07": {
+        "label": "Dog Fight",
+        "offsets": [
+          "0x3000034C",
+          "0x3000034E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "08": {
+        "label": "Air Mayhem",
+        "offsets": [
+          "0x30000350",
+          "0x30000352"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "09": {
+        "label": "USA Buzz Tower",
+        "offsets": [
+          "0x30000354",
+          "0x30000356"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "10": {
+        "label": "USA Barrel Roll",
+        "offsets": [
+          "0x30000358",
+          "0x3000035A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "11": {
+        "label": "France Mach 1",
+        "offsets": [
+          "0x3000035C",
+          "0x3000035E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "12": {
+        "label": "France Snap Roll",
+        "offsets": [
+          "0x30000360",
+          "0x30000362"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "13": {
+        "label": "France Arrow Roll 1",
+        "offsets": [
+          "0x30000364",
+          "0x30000366"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "14": {
+        "label": "France Arrow Roll 2",
+        "offsets": [
+          "0x30000368",
+          "0x3000036A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "15": {
+        "label": "France Arrow Roll 3",
+        "offsets": [
+          "0x3000036C",
+          "0x3000036E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "16": {
+        "label": "Germany Near Miss 1",
+        "offsets": [
+          "0x30000370",
+          "0x30000372"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "17": {
+        "label": "Germany Near Miss 2",
+        "offsets": [
+          "0x30000374",
+          "0x30000376"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "18": {
+        "label": "Germany Near Miss 3",
+        "offsets": [
+          "0x30000378",
+          "0x3000037A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "19": {
+        "label": "Germany Buzz Tower",
+        "offsets": [
+          "0x3000037C",
+          "0x3000037E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "20": {
+        "label": "Germany Reverse 8",
+        "offsets": [
+          "0x30000380",
+          "0x30000382"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "21": {
+        "label": "Britain Loops",
+        "offsets": [
+          "0x30000384",
+          "0x30000386"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "22": {
+        "label": "Britain Hammerhead",
+        "offsets": [
+          "0x30000388",
+          "0x3000038A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "23": {
+        "label": "Britain Break 1",
+        "offsets": [
+          "0x3000038C",
+          "0x3000038E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "24": {
+        "label": "Britain Break 2",
+        "offsets": [
+          "0x30000390",
+          "0x30000392"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "25": {
+        "label": "Britain Break 3",
+        "offsets": [
+          "0x30000394",
+          "0x30000396"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "26": {
+        "label": "Italy Buzz Tower",
+        "offsets": [
+          "0x30000398",
+          "0x3000039A"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "27": {
+        "label": "Italy Stall Dive",
+        "offsets": [
+          "0x3000039C",
+          "0x3000039E"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "28": {
+        "label": "Italy Corkscrew",
+        "offsets": [
+          "0x300003A0",
+          "0x300003A2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "29": {
+        "label": "Italy Mach 3",
+        "offsets": [
+          "0x300003A4",
+          "0x300003A6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "30": {
+        "label": "Italy Half Roll",
+        "offsets": [
+          "0x300003A8",
+          "0x300003AA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "31": {
+        "label": "Italy Half Loop",
+        "offsets": [
+          "0x300003AC",
+          "0x300003AE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "32": {
+        "label": "Italy Vertical",
+        "offsets": [
+          "0x300003B0",
+          "0x300003B2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "33": {
+        "label": "Spain Square",
+        "offsets": [
+          "0x300003B4",
+          "0x300003B6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "34": {
+        "label": "Spain Tower",
+        "offsets": [
+          "0x300003B8",
+          "0x300003BA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "35": {
+        "label": "Spain Slow Roll",
+        "offsets": [
+          "0x300003BC",
+          "0x300003BE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "36": {
+        "label": "Spain Barrel Roll",
+        "offsets": [
+          "0x300003C0",
+          "0x300003C2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "37": {
+        "label": "Spain Vertical Roll",
+        "offsets": [
+          "0x300003C4",
+          "0x300003C6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "38": {
+        "label": "Spain 8 Point Roll",
+        "offsets": [
+          "0x300003C8",
+          "0x300003CA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "39": {
+        "label": "Reached France",
+        "offsets": [
+          "0x300003CC",
+          "0x300003CE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "40": {
+        "label": "Reached Germany",
+        "offsets": [
+          "0x300003D0",
+          "0x300003D2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "41": {
+        "label": "Reached Britain",
+        "offsets": [
+          "0x300003D4",
+          "0x300003D6"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "42": {
+        "label": "Reached Italy",
+        "offsets": [
+          "0x300003D8",
+          "0x300003DA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "43": {
+        "label": "Reached Spain",
+        "offsets": [
+          "0x300003DC",
+          "0x300003DE"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "44": {
+        "label": "Finished World",
+        "offsets": [
+          "0x300003E0",
+          "0x300003E2"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "45": {
+        "label": "Flybys",
+        "offsets": [
+          "0x300003E4",
+          "0x300003E6",
+          "0x300003E8",
+          "0x300003EA"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "46": {
+        "label": "Flyby HSTD Credits",
+        "offsets": [
+          "0x300002D6",
+          "0x300002D8",
+          "0x300002DA",
+          "0x300002DC"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "47": {
+        "label": "Specials Given",
+        "offsets": [
+          "0x300002DE",
+          "0x300002E0",
+          "0x300002E2",
+          "0x300002E4"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      }
+    },
+    "F3 Redemption Audits": {
+      "01": {
+        "label": "Level 1 Awards",
+        "offsets": [
+          "0x3000025E",
+          "0x30000260",
+          "0x30000262",
+          "0x30000264"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "02": {
+        "label": "Level 2 Awards",
+        "offsets": [
+          "0x30000266",
+          "0x30000268",
+          "0x3000026A",
+          "0x3000026C"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "03": {
+        "label": "Level 3 Awards",
+        "offsets": [
+          "0x3000026E",
+          "0x30000270",
+          "0x30000272",
+          "0x30000274"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "04": {
+        "label": "Level 4 Awards",
+        "offsets": [
+          "0x30000276",
+          "0x30000278",
+          "0x3000027A",
+          "0x3000027C"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "05": {
+        "label": "Level 5 Awards",
+        "offsets": [
+          "0x3000027E",
+          "0x30000280",
+          "0x30000282",
+          "0x30000284"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "06": {
+        "label": "Total Tickets",
+        "offsets": [
+          "0x30000286",
+          "0x30000288",
+          "0x3000028A",
+          "0x3000028C"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      },
+      "07": {
+        "label": "Total Tokens",
+        "offsets": [
+          "0x3000028E",
+          "0x30000290",
+          "0x30000292",
+          "0x30000294"
+        ],
+        "encoding": "int",
+        "endian": "big"
+      }
+    }
+  }
 }
