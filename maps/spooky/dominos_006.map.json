@@ -1,0 +1,566 @@
+{
+  "_notes": [
+    "Domino's Spectacular Pinball Adventure (V6)",
+    "Settings, audits and scores are in the main board's EEPROM (U13): long n is at 4*n. Layout read",
+    "from the program. The program loses Door Warning and the audits other than Games Played at every",
+    "power-up: it checks ten coil settings where it has eight, finds the last two out of range and",
+    "saves everything before those fields were loaded.",
+    "Checked on the running ROM in PinMAME (2027-01-02): every setting below was given a value of its",
+    "own in the .nv file and read back in the service menu; high scores and audits the same way; game",
+    "state in a played game."
+  ],
+  "_fileformat": 0.9,
+  "_metadata": {
+    "version": 1,
+    "license": "Open Data Commons Open Database License (ODbL) v1.0",
+    "platform": "spooky-pinheck",
+    "roms": [
+      "dominos_006"
+    ],
+    "values": {
+      "no_yes": [
+        "NO",
+        "YES"
+      ],
+      "off_on": [
+        "OFF",
+        "ON"
+      ],
+      "pixel_shape": [
+        "ROUND",
+        "SQUARE",
+        "HIGHREZ"
+      ]
+    }
+  },
+  "game_state": {
+    "_notes": [
+      "The match sequence at the end of a game overwrites scores with their last two digits;",
+      "final_scores keeps the results."
+    ],
+    "scores": [
+      {
+        "label": "Player 1",
+        "start": "0xA00025A4",
+        "encoding": "int",
+        "length": 4
+      },
+      {
+        "label": "Player 2",
+        "start": "0xA00025A8",
+        "encoding": "int",
+        "length": 4
+      },
+      {
+        "label": "Player 3",
+        "start": "0xA00025AC",
+        "encoding": "int",
+        "length": 4
+      },
+      {
+        "label": "Player 4",
+        "start": "0xA00025B0",
+        "encoding": "int",
+        "length": 4
+      }
+    ],
+    "final_scores": [
+      {
+        "label": "Player 1",
+        "start": "0xA00025B4",
+        "encoding": "int",
+        "length": 4
+      },
+      {
+        "label": "Player 2",
+        "start": "0xA00025B8",
+        "encoding": "int",
+        "length": 4
+      },
+      {
+        "label": "Player 3",
+        "start": "0xA00025BC",
+        "encoding": "int",
+        "length": 4
+      },
+      {
+        "label": "Player 4",
+        "start": "0xA00025C0",
+        "encoding": "int",
+        "length": 4
+      }
+    ],
+    "current_player": {
+      "label": "Player",
+      "start": "0xA00007CA",
+      "encoding": "int"
+    },
+    "player_count": {
+      "label": "Player Count",
+      "start": "0xA00007D0",
+      "encoding": "int"
+    },
+    "current_ball": {
+      "label": "Ball",
+      "start": "0xA0000804",
+      "encoding": "int"
+    },
+    "ball_count": {
+      "label": "Balls Per Game",
+      "start": "0x00005",
+      "encoding": "int",
+      "offset": -1
+    },
+    "credits": {
+      "label": "Credits",
+      "start": "0xA000080E",
+      "encoding": "int"
+    },
+    "tilt_warnings": {
+      "label": "Tilt Warnings",
+      "start": "0xA0000821",
+      "encoding": "int"
+    },
+    "tilted": {
+      "label": "Tilted",
+      "start": "0xA0000820",
+      "encoding": "bool"
+    },
+    "game_over": {
+      "label": "Game Over",
+      "start": "0xA0000804",
+      "encoding": "bool",
+      "invert": true
+    },
+    "free_play": {
+      "label": "Free Play",
+      "start": "0x00007",
+      "encoding": "bool"
+    },
+    "replay": {
+      "label": "Replay Score",
+      "start": "0x00014",
+      "encoding": "int",
+      "length": 4
+    }
+  },
+  "high_scores": [
+    {
+      "label": "First Place",
+      "short_label": "1",
+      "initials": {
+        "encoding": "ch",
+        "offsets": [
+          "0x07FD3",
+          "0x07FD2",
+          "0x07FD1"
+        ]
+      },
+      "score": {
+        "start": "0x07FCC",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    {
+      "label": "Second Place",
+      "short_label": "2",
+      "initials": {
+        "encoding": "ch",
+        "offsets": [
+          "0x07FDB",
+          "0x07FDA",
+          "0x07FD9"
+        ]
+      },
+      "score": {
+        "start": "0x07FD4",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    {
+      "label": "Third Place",
+      "short_label": "3",
+      "initials": {
+        "encoding": "ch",
+        "offsets": [
+          "0x07FE3",
+          "0x07FE2",
+          "0x07FE1"
+        ]
+      },
+      "score": {
+        "start": "0x07FDC",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    {
+      "label": "Fourth Place",
+      "short_label": "4",
+      "initials": {
+        "encoding": "ch",
+        "offsets": [
+          "0x07FEB",
+          "0x07FEA",
+          "0x07FE9"
+        ]
+      },
+      "score": {
+        "start": "0x07FE4",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    {
+      "label": "Fifth Place",
+      "short_label": "5",
+      "initials": {
+        "encoding": "ch",
+        "offsets": [
+          "0x07FF3",
+          "0x07FF2",
+          "0x07FF1"
+        ]
+      },
+      "score": {
+        "start": "0x07FEC",
+        "encoding": "int",
+        "length": 4
+      }
+    }
+  ],
+  "adjustments": {
+    "Main Settings": {
+      "01": {
+        "label": "Free Play",
+        "start": "0x00007",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "02": {
+        "label": "Coins/Credit",
+        "start": "0x00006",
+        "encoding": "int",
+        "min": 1,
+        "max": 4,
+        "default": 1
+      },
+      "03": {
+        "label": "Balls/Game",
+        "start": "0x00005",
+        "encoding": "int",
+        "min": 2,
+        "max": 6,
+        "default": 4,
+        "offset": -1
+      },
+      "04": {
+        "label": "Tilt Warns",
+        "start": "0x0000B",
+        "encoding": "int",
+        "min": 1,
+        "max": 11,
+        "default": 3,
+        "suffix": " BEFORE",
+        "special_values": {
+          "11": "DISABLED"
+        }
+      },
+      "05": {
+        "label": "SFX Volume",
+        "start": "0x0000D",
+        "encoding": "int",
+        "min": 5,
+        "max": 25,
+        "default": 25,
+        "scale": 4,
+        "suffix": " PERCENT"
+      },
+      "06": {
+        "label": "Music Volume",
+        "start": "0x0000C",
+        "encoding": "int",
+        "min": 5,
+        "max": 25,
+        "default": 15,
+        "scale": 4,
+        "suffix": " PERCENT"
+      },
+      "07": {
+        "label": "Door Warning",
+        "start": "0x00083",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "12": {
+        "label": "Spooky Minute",
+        "start": "0x00068",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "13": {
+        "label": "Pixel Shape",
+        "start": "0x20056",
+        "encoding": "enum",
+        "values": "pixel_shape",
+        "default": 0
+      },
+      "14": {
+        "label": "Brightness",
+        "start": "0x2005A",
+        "encoding": "int",
+        "length": 4,
+        "min": 175,
+        "max": 255,
+        "default": 255,
+        "multiple_of": 5
+      },
+      "15": {
+        "label": "Position",
+        "start": "0x20052",
+        "encoding": "int",
+        "length": 4,
+        "min": 300,
+        "max": 500,
+        "default": 340
+      },
+      "16": {
+        "label": "Bar Bright",
+        "start": "0x20066",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 62,
+        "default": 62,
+        "multiple_of": 2
+      }
+    },
+    "Game Settings": {
+      "01": {
+        "label": "Extra Balls",
+        "start": "0x00004",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "02": {
+        "label": "Ball Save",
+        "start": "0x00008",
+        "encoding": "int",
+        "length": 2,
+        "min": 1,
+        "max": 15,
+        "default": 10,
+        "suffix": " SECONDS"
+      },
+      "03": {
+        "label": "Replay Value",
+        "start": "0x00014",
+        "encoding": "int",
+        "length": 4,
+        "min": 10000000,
+        "max": 250000000,
+        "default": 20000000,
+        "multiple_of": 10000000
+      },
+      "04": {
+        "label": "Allow Replay",
+        "start": "0x0001A",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "05": {
+        "label": "Allow Match",
+        "start": "0x0000F",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "06": {
+        "label": "Tournament",
+        "start": "0x0001B",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "08": {
+        "label": "Video Mode",
+        "start": "0x0001F",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "09": {
+        "label": "Zero Points",
+        "start": "0x0001E",
+        "encoding": "enum",
+        "values": [
+          "TOO BAD",
+          "GIVE BACK"
+        ],
+        "default": 1
+      }
+    },
+    "Operator Settings": {
+      "01": {
+        "label": "Bonus Credit",
+        "start": "0x00077",
+        "encoding": "enum",
+        "values": "off_on",
+        "default": 0
+      },
+      "02": {
+        "label": "Coins To Bonus Credit",
+        "start": "0x00076",
+        "encoding": "int",
+        "min": 2,
+        "max": 20,
+        "default": 2
+      },
+      "03": {
+        "label": "Credits Per Bonus",
+        "start": "0x00075",
+        "encoding": "int",
+        "min": 1,
+        "max": 4,
+        "default": 1
+      }
+    },
+    "Coil Setting": {
+      "01": {
+        "label": "Left Flip",
+        "start": "0x00028",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 10,
+        "default": 2
+      },
+      "02": {
+        "label": "Right Flip",
+        "start": "0x0002C",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 10,
+        "default": 2
+      },
+      "03": {
+        "label": "Slings Power",
+        "start": "0x00030",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 10,
+        "default": 3
+      },
+      "04": {
+        "label": "Pops",
+        "start": "0x00034",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 10,
+        "default": 9
+      },
+      "05": {
+        "label": "Right Scoop",
+        "start": "0x00038",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 10,
+        "default": 7
+      },
+      "06": {
+        "label": "Left Scoop",
+        "start": "0x0003C",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 10,
+        "default": 5
+      },
+      "07": {
+        "label": "Launcher",
+        "start": "0x00040",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 10,
+        "default": 5
+      },
+      "08": {
+        "label": "Ball Load",
+        "start": "0x00044",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 10,
+        "default": 8
+      }
+    }
+  },
+  "audits": {
+    "Audits": {
+      "_notes": [
+        "In menu order; entry 03 (average ball time) is Total Time divided by Balls Played. A counter",
+        "that was never cleared starts from 4294967295."
+      ],
+      "01": {
+        "label": "Earnings",
+        "start": "0x00114",
+        "encoding": "int",
+        "length": 4,
+        "scale": 0.25,
+        "prefix": "$",
+        "_notes": "coins of 25 cents"
+      },
+      "02": {
+        "label": "Games Played",
+        "start": "0x00010",
+        "encoding": "int",
+        "length": 4
+      },
+      "04": {
+        "label": "Total Time",
+        "start": "0x00104",
+        "encoding": "int",
+        "length": 4,
+        "units": "seconds"
+      },
+      "05": {
+        "label": "Extra Balls",
+        "start": "0x00108",
+        "encoding": "int",
+        "length": 4
+      },
+      "06": {
+        "label": "Replays",
+        "start": "0x0010C",
+        "encoding": "int",
+        "length": 4
+      },
+      "07": {
+        "label": "Match Score",
+        "start": "0x00110",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    "Not In The Menu": {
+      "01": {
+        "label": "Balls Played",
+        "start": "0x00100",
+        "encoding": "int",
+        "length": 4
+      }
+    }
+  }
+}

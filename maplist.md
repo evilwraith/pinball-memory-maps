@@ -55,6 +55,7 @@
 * [Amazon Hunt III (French Free Play)][be4fd] _amazn3fp_
 * [Amazon Hunt III (French)][be4fd] _amazonh3_
 * [Amazon Hunt III (rev. 1 French Free Play)][be4fd] _amaz3afp_
+* [America's Most Haunted (V23)][47bbd] _amh_023_
 * [Apollo 13 (1.00)][e0e96] _apollo1_
 * [Apollo 13 (2.03)][9b595] _apollo2_
 * [Apollo 13 (5.01, Display 4.01)][7484c] _apollo14_
@@ -307,6 +308,7 @@
 * [Doctor Who (P-6 LED Ghost Fix)][c7840] _dw_p6_
 * [Dolly Parton][2a9b7] _dollyptn_
 * [Dolly Parton (7-digit conversion)][d1254] _dollyptb_
+* [Domino's Spectacular Pinball Adventure (V6)][e2c25] _dominos_006_
 * [Dr. Dude (LA-2)][25200] _dd_l2_
 * [Dracula][a1bbc] _dracula_
 * [Dracula (Free Play)][a022a] _draculfp_
@@ -663,6 +665,7 @@
 * [James Bond (3/5-Ball, 7-digit conversion)][5bc8d] _jamesb7b_
 * [James Bond (Timed Play)][dbe48] _jamesb_
 * [James Bond (Timed Play, 7-digit conversion)][5bc8d] _jamesb7_
+* [Jetsons, The (V4)][8e4a3] _jetsons_004_
 * [Johnny Mnemonic (0.5R Prototype)][5f1db] _jm_05r_
 * [Johnny Mnemonic (1.2B Belgian)][5f1db] _jm_12b_
 * [Johnny Mnemonic (1.2R)][5f1db] _jm_12r_
@@ -1075,6 +1078,7 @@
 * [Ripley's Believe It or Not! (3.20)][24da6] _ripleys_
 * [Riverboat Gambler (L-3)][41179] _rvrbt_l3_
 * [Road Kings (L-4)][7c2e4] _rdkng_l4_
+* [Rob Zombie's Spookshow International (V26)][5f55e] _rzspook_026_
 * [Robo-War][4fa47] _robowars_
 * [Robo-War (Free Play)][4fa47] _robowrfp_
 * [Robo-War (French Free Play)][4fa47] _robowffp_
@@ -1751,6 +1755,7 @@
 [473c4]: maps/dataeast/version2/generic.map.json
 [47433]: maps/gottlieb/system3/freddy.map.json
 [47acf]: maps/alving/mystcast.map.json
+[47bbd]: maps/spooky/amh_023.map.json
 [47d0b]: maps/williams/wpc/t2_l84.map.json
 [48462]: maps/williams/system11/jokrz_l6.map.json
 [4862f]: maps/williams/wpc/ft_l5.map.json
@@ -1795,6 +1800,7 @@
 [5ce8b]: maps/gottlieb/system3/smbmush.map.json
 [5ed37]: maps/bally/as-2518-35/eballdlx-freeplay.map.json
 [5f1db]: maps/williams/wpc/jm_12r.map.json
+[5f55e]: maps/spooky/rzspook_026.map.json
 [5fa99]: maps/dataeast/version3/jupk_501.map.json
 [60532]: maps/williams/wpc/hd_l3.map.json
 [60949]: maps/williams/wpc/rs_l6c.map.json
@@ -1887,6 +1893,7 @@
 [8dc3a]: maps/rowamet/heavymtl.map.json
 [8e398]: maps/williams/wpc/totan_12.map.json
 [8e457]: maps/sega/whitestar/id4.map.json
+[8e4a3]: maps/spooky/jetsons_004.map.json
 [8f033]: maps/williams/system11/milln_l3.map.json
 [8f9ea]: maps/williams/wpc/jb_04a.map.json
 [8fb52]: maps/sega/whitestar/spacejam.map.json
@@ -2049,6 +2056,7 @@
 [e2820]: maps/zaccaria/gen2/mcastle.map.json
 [e296b]: maps/williams/wpc/ss_14.map.json
 [e2a4d]: maps/williams/wpc/gi_l8.map.json
+[e2c25]: maps/spooky/dominos_006.map.json
 [e40df]: maps/williams/wpc/t2_l3.map.json
 [e435a]: maps/williams/wpc/tom_13c.map.json
 [e4858]: maps/dataeast/version3/simp_a27.map.json

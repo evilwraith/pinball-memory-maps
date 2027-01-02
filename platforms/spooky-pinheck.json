@@ -1,0 +1,26 @@
+{
+  "_notes": [
+    "Spooky Pinball's pinHeck system: a PIC32MX795 with a Parallax Propeller as display and sound",
+    "processor. The nvram area is PinMAME's .nv file as it is: 0x00000 to 0x1FFFF the main board's",
+    "serial EEPROM (U13, 128 KB), 0x2002E to 0x3802D the upper 96 KB (from 0x8000) of the Propeller's",
+    "EEPROM, the rest PinMAME's own 46-byte blocks. Neither EEPROM is in the CPU's address space; the",
+    "program copies its settings to RAM at power-up and back when a service menu is left. The ram",
+    "area is the PIC32's data memory (kseg1 address)."
+  ],
+  "cpu": "PIC32MX795 (MIPS M4K)",
+  "endian": "little",
+  "memory_layout": [
+    {
+      "label": "EEPROMs (.nv file)",
+      "address": "0x00000000",
+      "size": "0x3805C",
+      "type": "nvram"
+    },
+    {
+      "label": "RAM",
+      "address": "0xA0000000",
+      "size": "0x20000",
+      "type": "ram"
+    }
+  ]
+}
